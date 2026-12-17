@@ -363,6 +363,7 @@ function renderFill(){
   const st=STEPS[step], total=STEPS.length;
   let body;
   if(step==total-1){
+    prepLink();
     const m=missing();
     body=`${m.length?`<div class="warn">還沒填：${m.join("、")}。可以按「上一步」回去補。</div>`:""}
     <div class="q"><label class="t">看一下你的計畫書</label><p class="hint">內容是用你的選擇組成的。如果有不符合你實際情況的地方，回上一步修改。黃色的地方由協會補上。</p>
@@ -381,10 +382,41 @@ function renderFill(){
   <p class="hint" style="margin-top:20px">有問題請問現場人員，或洽 ${esc(C.contact)}</p></main>
   <nav>${step>0?'<button class="b2" id="prev">上一步</button>':""}${step<total-1?'<button class="b1" id="next">下一步</button>':""}</nav>`;
 }
+
+/* ===== 短連結：選項只存編號再壓縮。注意：以後新增選項請加在該題「最後面」，舊連結才不會對錯 ===== */
+const QS=STEPS.flatMap(st=>st.q).filter(q=>q.k);
+const ids=q=>(q.opts||[]).map(o=>Array.isArray(o)?o[0]:o);
+function packS(s){
+  const a=QS.map(q=>{const v=s[q.k];if(v==null||v===""||(Array.isArray(v)&&!v.length))return 0;
+    const I=ids(q),f=x=>x=="__o"?-1:(I.indexOf(x)>=0?I.indexOf(x)+1:x);
+    if(q.type=="many")return v.map(f);
+    if(q.type=="one"||q.type=="tchips")return f(v);
+    return v;});
+  QS.forEach(q=>{if(q.o)a.push(s[q.k+"O"]||0);});
+  while(a.length&&a[a.length-1]===0)a.pop();
+  return a;
+}
+function unpackS(a){const s={};
+  QS.forEach((q,i)=>{const v=a[i];if(v==null||v===0)return;const I=ids(q),f=x=>x===-1?"__o":(typeof x=="number"?I[x-1]:x);
+    s[q.k]=q.type=="many"?v.map(f):(q.type=="one"||q.type=="tchips")?f(v):v;});
+  let j=QS.length;QS.forEach(q=>{if(q.o){const v=a[j++];if(v)s[q.k+"O"]=v;}});
+  return s;}
+const b64u=u8=>{let x="";u8.forEach(c=>x+=String.fromCharCode(c));return btoa(x).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");};
+const unb64u=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+async function pipe(u8,st){return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(st)).arrayBuffer());}
+async function enc2(s){const raw=new TextEncoder().encode(JSON.stringify(packS(s)));
+  if(window.CompressionStream){try{return "z"+b64u(await pipe(raw,new CompressionStream("deflate-raw")));}catch(e){}}
+  return "p"+b64u(raw);}
+async function dec2(t){const u=unb64u(t.slice(1));const raw=t[0]=="z"?await pipe(u,new DecompressionStream("deflate-raw")):u;
+  return unpackS(JSON.parse(new TextDecoder().decode(raw)));}
+async function decAny(kind,code){return kind=="p"?await dec2(code):dec(code);}
+let LINK="";
 function linkURL(){
+  if(LINK) return LINK;
   const d={...S};delete d._step;
   return location.href.split("#")[0]+"#d="+enc(d);
 }
+function prepLink(){LINK="";enc2(S).then(c=>{LINK=location.href.split("#")[0]+"#p="+c;}).catch(()=>{});}
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||mode!="fill")return;
   if(b.dataset.one){const k=b.dataset.one;setK(k,S[k]==b.dataset.v?null:b.dataset.v);renderFill();return;}
@@ -396,7 +428,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.purp!=null){setK("purp",+b.dataset.purp);setK("pb",[]);renderFill();return;}
   if(b.id=="next"){step++;S._step=step;save();renderFill();scrollTo(0,0);return;}
   if(b.id=="prev"){step--;S._step=step;save();renderFill();scrollTo(0,0);return;}
-  if(b.id=="sendLine"){const t=`【計畫書】${S.name||""}\n${linkURL()}`;
+  if(b.id=="sendLine"){const t=`【計畫書】${S.name||""}\n協會點這裡開啟計畫書：\n${linkURL()}`;
     if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){location.href="https://line.me/R/oaMessage/"+encodeURIComponent(C.lineOA)+"/?"+encodeURIComponent(t);return;}
     const box=document.getElementById("pcNote");
     const done=()=>{box.hidden=false;box.innerHTML=`<b>電腦上沒辦法直接打開 LINE。</b><br>已經幫你把內容複製好了，請打開電腦版 LINE，搜尋協會官方帳號 <b>${esc(C.lineOA)}</b>，在對話框貼上（Ctrl + V）再傳送。<br><span class="note">建議改用手機填寫，按下按鈕就能直接傳送。</span>`;};
@@ -429,17 +461,17 @@ function renderAdmin(){
   <textarea id="paste" placeholder="把 LINE 聊天裡的訊息整段複製貼上也可以"></textarea>
   <button class="big copy" id="go" style="background:var(--navy);color:#fff">產生計畫書</button><p id="msg" class="hint"></p></div></main>`;
   $("#go").onclick=()=>{
-    const codes=[...$("#paste").value.matchAll(/#d=([A-Za-z0-9_-]+)/g)].map(m=>m[1]);
-    const list=[];codes.forEach(c=>{try{list.push(dec(c))}catch(e){}});
-    if(!list.length){$("#msg").textContent="找不到連結，請確認有貼到完整的連結。";return;}
-    renderDocs(list);
+    const codes=[...$("#paste").value.matchAll(/#([dp])=([A-Za-z0-9_-]+)/g)];
+    Promise.all(codes.map(m=>decAny(m[1],m[2]).catch(()=>null))).then(r=>{const list=r.filter(Boolean);
+      if(!list.length){$("#msg").textContent="找不到連結，請確認有貼到完整的連結。";return;}
+      renderDocs(list);});
   };
 }
 
 let mode="fill";
 function route(){
   const h=location.hash;
-  if(h.startsWith("#d=")){mode="doc";try{renderDocs([dec(h.slice(3))])}catch(e){$("#app").innerHTML="<main><p>連結不完整，請學員重新傳一次。</p></main>";}}
+  if(/^#[dp]=/.test(h)){mode="doc";decAny(h[1],h.slice(3)).then(d=>renderDocs([d])).catch(()=>{$("#app").innerHTML="<main><p>連結不完整，請學員重新傳一次。</p></main>";});}
   else if(h=="#admin"){mode="admin";renderAdmin();}
   else{mode="fill";renderFill();}
 }
