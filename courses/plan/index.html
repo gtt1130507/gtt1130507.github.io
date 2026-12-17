@@ -56,7 +56,7 @@ mark{background:#FFF0A8;color:inherit}
 .tool .note{font-size:14px;color:var(--mute)}
 .check{max-width:21cm;margin:0 auto 6px;background:#FFF8E6;border:1px solid #F0D48A;border-radius:10px;padding:10px 14px;font-size:14px}
 textarea{width:100%;min-height:140px;font-size:14px;padding:10px;border-radius:10px;border:1.5px solid var(--line)}
-@page{size:A4;margin:2cm 2.2cm}
+@page{size:A4;margin:2.5cm 2.5cm}
 @media print{
   body{background:#fff}
   header,.bar,nav,.tool,.check,.noprint,.adminbox{display:none!important}
@@ -453,6 +453,7 @@ function renderDocs(list){
   $("#app").innerHTML=`<main style="max-width:none">
    <div class="tool"><button onclick="print()">列印／存成 PDF</button>
    <span class="note">共 ${list.length} 份。計畫書內文可以直接點進去修改，黃色是還沒填的地方（列印時不會有底色）。</span></div>
+   <div class="check noprint"><b>列印前請確認：</b>列印視窗的「更多設定」裡，「邊界」選<b>「預設」</b>、「縮放」選<b>「預設」或 100%</b>，紙張選 <b>A4</b>。這樣上下左右會各留 2.5 公分，跟一般 Word 文件一樣。</div>
    ${list.map(s=>docHTML(s,true)).join("")}</main>`;
 }
 function renderAdmin(){
