@@ -109,41 +109,43 @@ const STEPS = [
  {t:"你的基本資料", h:"這頁的資料會用在計畫書的「課程選擇緣由」。", q:[
    {k:"name",type:"text",label:"姓名",ph:"王小美"},
    {k:"hasJob",type:"one",label:"以前有工作過嗎？",opts:[["y","有"],["n","沒有"]]},
-   {k:"ind",type:"tchips",label:"最近一份工作是什麼行業？",opts:["餐飲業","零售門市","辦公室行政","美容美髮","電子製造","服務業","補教業"],ph:"例：餐飲業",when:s=>s.hasJob=="y"},
+   {k:"ind",type:"tchips",label:"最近一份工作是什麼行業？",opts:["餐飲業","零售門市","辦公室行政","美容美髮","電子製造","服務業","補教業"],ph:"或自己寫，例：物流業",when:s=>s.hasJob=="y"},
    {k:"title",type:"text",label:"職稱",ph:"例：門市人員",when:s=>s.hasJob=="y"},
    {k:"yrs",type:"text",label:"做了大約幾年？",ph:"例：3",when:s=>s.hasJob=="y"},
    {k:"edu",type:"text",label:"學校讀什麼科系？",sub:"（可不填）",ph:"例：餐飲管理"}
  ]},
- {t:"上課前的準備", h:"審查會看：你為什麼選這門課、家人支不支持、上課時誰照顧家人。", q:[
-   {k:"reason",type:"many",label:"為什麼選這門課？",sub:"（可複選）",opts:[["r1","和我以前的工作經驗有關"],["r2","我一直有興趣的領域"],["r3","市場上這類人才需求多"],["r4","上課時間能配合家庭"],["r5","學完可以直接用在工作上"]]},
-   {k:"care",type:"one",label:"上課那天，家裡有人需要照顧嗎？",opts:[["kid","小孩"],["elder","長輩"],["both","小孩和長輩"],["none","沒有"]]},
-   {k:"helper",type:"tchips",label:"上課時由誰幫忙照顧？",opts:["先生","爸媽","公婆","兄弟姊妹","安親班","托嬰中心"],ph:"例：先生",when:s=>s.care&&s.care!="none"},
-   {k:"trans",type:"one",label:"怎麼去上課？",opts:[["捷運","捷運"],["公車","公車"],["機車","機車"],["開車","開車"],["步行","走路"]]}
+ {t:"上課前的準備", h:"審查會看：你為什麼選這門課、上課期間有沒有安排好。", q:[
+   {k:"reason",type:"many",label:"為什麼選這門課？",sub:"（可複選）",opts:[["r1","和我以前的工作經驗有關"],["r2","我一直有興趣的領域"],["r3","市場上這類人才需求多"],["r4","上課時間能配合我的生活"],["r5","學完可以直接用在工作上"]],o:"例：朋友推薦，想試試看"},
+   {k:"care",type:"one",label:"上課期間，有需要先安排的事嗎？",opts:[["none","沒有，時間可以自己安排"],["family","需要安排家人照顧"]],o:"例：先把打工排班錯開"},
+   {k:"who",type:"tchips",label:"需要照顧誰？",opts:["小孩","長輩","家中病人","寵物"],ph:"或自己寫",when:s=>s.care=="family"},
+   {k:"helper",type:"tchips",label:"上課時由誰幫忙？",opts:["家人","伴侶","朋友","托育或安親","長照服務"],ph:"或自己寫",when:s=>s.care=="family"},
+   {k:"trans",type:"one",label:"怎麼去上課？",opts:[["捷運","捷運"],["公車","公車"],["機車","機車"],["開車","開車"],["步行","走路"]],o:"例：騎腳踏車"}
  ]},
  {t:"想做的工作", h:"審查最重視這一頁：要寫清楚何時、做什麼、全職或兼職、在哪裡。", q:[
-   {k:"job",type:"tchips",label:"結訓後想做什麼工作？",opts:C.jobs,ph:"例：社群小編"},
-   {k:"mode",type:"one",label:"想要的工作型態",opts:[["全職","全職"],["兼職","兼職"],["彈性排班","彈性排班"],["先就業再創業","先就業、以後創業"]]},
-   {k:"when",type:"one",label:"預計結訓後多久開始工作？",opts:[["1","1 個月內"],["3","3 個月內"],["6","6 個月內"]]},
-   {k:"hours",type:"one",label:"工作時段",opts:[["白天","白天"],["配合孩子上學的時間","配合孩子上學時間"],["可配合排班","都可以"]]},
+   {k:"job",type:"tchips",label:"結訓後想做什麼工作？",opts:C.jobs,ph:"或自己寫，例：社群小編"},
+   {k:"mode",type:"one",label:"想要的工作型態",opts:[["全職","全職"],["兼職","兼職"],["彈性排班","彈性排班"],["先就業再創業","先就業、以後創業"]],o:"例：接案"},
+   {k:"when",type:"one",label:"預計結訓後多久開始工作？",opts:[["1","1 個月內"],["3","3 個月內"],["6","6 個月內"]],o:"例：結訓後 2 個月內"},
+   {k:"hours",type:"one",label:"工作時段",opts:[["白天","白天"],["固定時段","固定時段"],["排班","可以配合排班"]],o:"例：晚上"},
    {k:"area",type:"text",label:"想在哪一區工作？",ph:"例：新店區"},
-   {k:"out",type:"many",label:"上完課你希望得到什麼？",sub:"（可複選）",opts:[["o1","取得結訓證書"],["o2","學會實務技能"],["o3","完成作品，求職時能展示"],["o4","面試更有信心"],["o5","這個領域缺人，比較好找工作"]]}
+   {k:"out",type:"many",label:"上完課你希望得到什麼？",sub:"（可複選）",opts:[["o1","取得結訓證書"],["o2","學會實務技能"],["o3","完成作品，求職時能展示"],["o4","面試更有信心"],["o5","這個領域缺人，比較好找工作"]],o:"例：認識同業、累積人脈"}
  ]},
- {t:"上班後的安排", h:"審查會看：上班後家裡怎麼安排、你打算怎麼找工作。", q:[
-   {k:"after",type:"tchips",label:"上班後由誰幫忙照顧或接送？",opts:["先生","爸媽","公婆","安親班","托嬰中心","課後班"],ph:"例：安親班",when:s=>s.care&&s.care!="none"},
+ {t:"上班後的安排", h:"審查會看：上班後能不能穩定工作、你打算怎麼找工作。", q:[
+   {k:"after",type:"tchips",label:"上班後，照顧的事由誰幫忙？",opts:["家人","伴侶","朋友","托育或安親","長照服務"],ph:"或自己寫",when:s=>s.care=="family"},
+   {k:"afterO",type:"text",label:"上班後，你會怎麼安排？",ph:"例：把打工換到週末",when:s=>s.care=="__o"},
    {k:"resume",type:"one",label:"履歷準備好了嗎？",opts:[["y","已經有了"],["n","結訓前會寫好"]]},
-   {k:"ch",type:"many",label:"會用哪些方式找工作？",sub:"（可複選）",opts:[["台灣就業通","台灣就業通"],["就業服務站","就業服務站"],["104／1111 人力銀行","104／1111"],["親友介紹","親友介紹"],["社群平台徵才","FB／IG 徵才"]]}
+   {k:"ch",type:"many",label:"會用哪些方式找工作？",sub:"（可複選）",opts:[["台灣就業通","台灣就業通"],["就業服務站","就業服務站"],["104／1111 人力銀行","104／1111"],["親友介紹","親友介紹"],["社群平台徵才","FB／IG 徵才"]],o:"例：直接到店家詢問"}
  ]},
  {t:"離開職場這段時間", h:"有學過東西、找過工作都可以寫，沒有也沒關係。", q:[
-   {k:"self",type:"many",label:"這段時間有學過什麼嗎？",sub:"（可複選）",opts:[["社區大學課程","社區大學"],["線上課程","線上課程"],["志工服務","志工"],["證照考試","考證照"],["自學","自己看影片學"],["none","沒有"]]},
-   {k:"selfD",type:"text",label:"學了什麼？",ph:"例：Canva 設計",when:s=>s.self&&s.self.length&&!s.self.includes("none")},
+   {k:"self",type:"many",label:"這段時間有學過或做過什麼嗎？",sub:"（可複選）",opts:[["社區大學課程","社區大學"],["線上課程","線上課程"],["職訓或產業人才投資課程","職訓課程"],["證照考試","考證照"],["語言學習","學語言"],["工作坊與講座","講座／工作坊"],["讀書會或社團","讀書會／社團"],["志工服務","志工"],["打工或兼職","打工／兼職"],["網拍或接案","網拍／接案"],["擺攤或小型創業","擺攤／小創業"],["自學（看書、看影片）","自學"],["none","都沒有"]],o:"例：幫家裡的店做帳"},
+   {k:"selfD",type:"text",label:"學到或做了什麼？",ph:"例：Canva 設計、經營蝦皮賣場",when:s=>s.self&&s.self.length&&!s.self.includes("none")},
    {k:"hunt",type:"one",label:"這段時間有找過工作嗎？",opts:[["applied","有去應徵"],["looked","只有看過職缺"],["none","還沒有"]]},
    {k:"huntJ",type:"text",label:"應徵或看過什麼職缺？",ph:"例：行政助理",when:s=>s.hunt&&s.hunt!="none"},
    {k:"huntN",type:"text",label:"大約應徵幾次？",ph:"例：3",when:s=>s.hunt=="applied"},
-   {k:"learn",type:"many",label:"找工作時發現什麼？",sub:"（可複選）",opts:[["需要專業技能","需要專業技能"],["需要數位工具能力","需要數位能力"],["需要相關證照或經驗","需要證照或經驗"],["工作時間要能配合家庭","時間要配合家庭"]],when:s=>s.hunt&&s.hunt!="none"}
+   {k:"learn",type:"many",label:"找工作時發現什麼？",sub:"（可複選）",opts:[["需要專業技能","需要專業技能"],["需要數位工具能力","需要數位能力"],["需要相關證照或經驗","需要證照或經驗"],["工作時間要能配合自己的狀況","時間要能配合"]],o:"例：年紀有點吃虧",when:s=>s.hunt&&s.hunt!="none"}
  ]},
  {t:"補充（加分題）", h:"寫出這次訓練對你的意義，還有你會用哪些資源。", q:[
-   {k:"imp",type:"many",label:"這次上課對你為什麼重要？",sub:"（可複選）",opts:[["重返職場","重返職場"],["分擔家計","分擔家計"],["重拾自信","重拾自信"],["給孩子做好榜樣","給孩子做榜樣"]]},
-   {k:"res",type:"many",label:"上完課，還會用哪些資源？",sub:"（可複選）",opts:[["就業服務站的就業諮詢","就業服務站諮詢"],["台灣就業通的職缺媒合","台灣就業通"],["再就業獎勵","再就業獎勵"],["協會的就業資訊","協會就業資訊"]]}
+   {k:"imp",type:"many",label:"這次上課對你為什麼重要？",sub:"（可複選）",opts:[["重返職場","重返職場"],["經濟更獨立","經濟更獨立"],["重拾自信","重拾自信"],["實現自己的目標","實現自己的目標"]],o:"例：轉換人生跑道"},
+   {k:"res",type:"many",label:"上完課，還會用哪些資源？",sub:"（可複選）",opts:[["就業服務站的就業諮詢","就業服務站諮詢"],["台灣就業通的職缺媒合","台灣就業通"],["再就業獎勵","再就業獎勵"],["協會的就業資訊","協會就業資訊"]],o:"例：同學互相介紹工作"}
  ]},
  {t:"確認並傳給協會", h:"", q:[]}
 ];
@@ -157,68 +159,78 @@ function seed(s){let h=0;for(const c of (s||"x"))h=(h*31+c.charCodeAt(0))|0;retu
 function pick(arr,s,n){return arr[(seed(s)+n)%arr.length];}
 function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
 function dec(t){t=t.replace(/-/g,"+").replace(/_/g,"/");const s=atob(t);const b=Uint8Array.from(s,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(b));}
-function load(){try{return JSON.parse(localStorage.getItem("plan_draft")||"{}")}catch(e){return{}}}
-function save(){try{localStorage.setItem("plan_draft",JSON.stringify(S))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem("plan_draft2")||"{}")}catch(e){return{}}}
+function save(){try{localStorage.setItem("plan_draft2",JSON.stringify(S))}catch(e){}}
 
 /* ===== 組計畫書 ===== */
 const TR={"捷運":"搭捷運","公車":"搭公車","機車":"騎機車","開車":"開車","步行":"走路"};
-const WHEN={"1":"1 個月","3":"3 個月","6":"6 個月"};
-function careWho(s){return {kid:"孩子",elder:"家中長輩",both:"孩子和家中長輩"}[s.care]||"";}
+const WHEN={"1":"結訓後 1 個月內","3":"結訓後 3 個月內","6":"結訓後 6 個月內"};
+const HR={"白天":"以白天班為主","固定時段":"以固定時段為主","排班":"可以配合排班"};
+// 單選：選「其他」時改用學員自己寫的字
+function one(s,k,map){const v=s[k];if(v=="__o")return s[k+"O"]?esc(s[k+"O"]):"";return v?(map?map[v]:esc(v)):"";}
+// 複選：把「其他」換成學員自己寫的字
+function many(s,k,map){return (s[k]||[]).filter(x=>x!="none").map(x=>x=="__o"?(s[k+"O"]?esc(s[k+"O"]):""):(map?map[x]:esc(x))).filter(Boolean);}
 function compose(s){
   const n=s.name||"", A={};
   const field=C.field;
   // 一-4
   let prev = s.hasJob=="y"
     ? `我過去曾在${P(s.ind,"行業")}擔任${P(s.title,"職稱")}約${P(s.yrs,"年數")}年`
-    : `我過去以照顧家庭為主`;
+    : s.hasJob=="n" ? "這將是我第一次正式投入職場" : P("","工作經驗");
   if(s.edu) prev+=`，學校主修${esc(s.edu)}`;
   const RS={r1:"課程內容和我過去的工作經驗有關，可以讓原本的能力更專業",
             r2:`${P(field,"課程領域")}是我一直有興趣的領域`,
             r3:`目前市場上${P(field,"課程領域")}相關人才需求多，工作機會也多`,
-            r4:"課程時間能配合家庭，讓我可以安心學習",
+            r4:"課程時間能配合我的生活，讓我可以安心學習",
             r5:"課程著重實務，學完可以直接用在工作上"};
-  const rs=(s.reason||[]).map(k=>RS[k]);
+  const rs=many(s,"reason",RS);
   A.a4 = `${prev}。選擇「${P(C.course,"課程名稱")}」，是因為${rs.length?rs.join("；"):P("","選課原因")}。`;
   // 一-5
-  const tr=TR[s.trans]||P("","交通方式");
-  A.a5 = (s.care&&s.care!="none"
-      ? `上課期間，${careWho(s)}由${P(s.helper,"照顧的人")}照顧，家人都支持我進修。`
-      : s.care=="none" ? "家中目前沒有需要照顧的家人，時間可以完全配合課程。" : P("","照顧安排"))
-    + pick([`我會${tr}上課，已經把上課時間排進行程，確保能全程參訓。`,
+  const tr=one(s,"trans",TR)||P("","交通方式");
+  let a5;
+  if(s.care=="family") a5=`上課期間，${P(s.who,"需要照顧的家人")}由${P(s.helper,"協助的人")}幫忙照顧，我已經事先安排好，能安心進修。`;
+  else if(s.care=="none") a5="上課期間我的時間可以自己安排，沒有其他需要照顧的事。";
+  else if(s.care=="__o") a5=`上課期間，我會${P(s.careO&&esc(s.careO),"事先安排的事")}，已經安排妥當。`;
+  else a5=P("","上課期間的安排");
+  A.a5 = a5 + pick([`我會${tr}上課，已經把上課時間排進行程，確保能全程參訓。`,
             `上課當天我會${tr}前往，已提前安排好時間，能夠全程參與課程。`],n,1);
   // 一-6
   const OS={o1:"完成課程並取得結訓證書",o2:`學會${P(C.skills,"課程技能")}等實務技能`,o3:"完成課堂實作，作為求職時的作品",o4:"提升求職競爭力，面試時更有信心",o5:`${P(field,"課程領域")}市場缺人，結訓後更容易找到工作`};
-  const os=(s.out||[]).map(k=>OS[k]);
+  const os=many(s,"out",OS);
   A.a6 = `預期參加課程後能${os.length?os.join("；"):P("","預期成效")}。`;
   // 二-1
   A.b1 = `我未來想從事${P(s.job,"想做的工作")}的工作。` + (C.relevance? esc(C.relevance)
       : "這次課程所學的內容，正是這類工作需要的能力，結訓後可以直接運用在求職和工作上。");
   // 二-2
-  let b2 = (s.care&&s.care!="none")
-      ? `上班後，${careWho(s)}由${P(s.after,"照顧或接送的人")}協助照顧和接送，讓我能安心工作。`
-      : "我可以配合公司的上班時間。";
+  let b2;
+  if(s.care=="family") b2=`上班後，${P(s.who,"需要照顧的家人")}由${P(s.after,"協助的人")}幫忙照顧，讓我能安心工作。`;
+  else if(s.care=="__o") b2=`上班後，我會${P(s.afterO&&esc(s.afterO),"上班後的安排")}，讓自己能穩定工作。`;
+  else b2="我可以配合公司的上班時間，穩定投入工作。";
   b2 += s.resume=="y" ? "我已經準備好履歷，會再加入這次課程的學習成果，" : "我會在結訓前完成履歷，並加入這次課程的學習成果，";
-  b2 += `求職時會透過${(s.ch||[]).length?J(s.ch):P("","求職管道")}找工作。`;
+  const ch=many(s,"ch");
+  b2 += `求職時會透過${ch.length?ch.join("、"):P("","求職管道")}找工作。`;
   A.b2=b2;
   // 二-3
-  const mode = s.mode=="先就業再創業" ? "全職" : s.mode;
-  let b3 = `我預計結訓後${WHEN[s.when]||P("","幾個月")}內就業，希望從事${P(s.job,"想做的工作")}，以${P(mode,"全職或兼職")}為主，工作時段${s.hours?esc(s.hours):P("","時段")}，地點在${P(s.area,"區域")}附近，${tr}通勤。`;
+  const mode = s.mode=="先就業再創業" ? "全職" : one(s,"mode");
+  const when = s.when=="__o" ? one(s,"when") : (WHEN[s.when]||"");
+  const hrs = s.hours=="__o" ? (one(s,"hours")?`工作時段希望是${one(s,"hours")}`:"") : (HR[s.hours]||"");
+  let b3 = `我預計${when||P("","何時就業")}就業，希望從事${P(s.job,"想做的工作")}，以${mode||P("","全職或兼職")}為主，${hrs||P("","工作時段")}，地點在${P(s.area,"區域")}附近，${tr}通勤。`;
   if(s.mode=="先就業再創業") b3+="我會先就業累積實務經驗，未來再評估創業的可能。";
   A.b3=b3;
   // 三-1
-  const self=(s.self||[]).filter(x=>x!="none");
+  const self=many(s,"self");
   A.c1 = (!s.self||!s.self.length) ? P("","自我提升") :
-    self.length ? `離開職場期間，我曾參加${J(self)}${s.selfD?`，學習${esc(s.selfD)}`:""}，持續讓自己跟上職場。這次希望再加強專業能力，讓所學能用在工作上。`
-    : "離開職場期間，我以照顧家庭為主，這次是我重返職場的第一個進修計畫，我會好好把握。";
+    self.length ? `離開職場期間，我透過${self.join("、")}持續充實自己${s.selfD?`，學到${esc(s.selfD)}`:""}，讓自己跟上職場。這次希望再加強專業能力，讓所學能用在工作上。`
+    : "離開職場期間，我沒有參加其他課程，這次是我重返職場的第一個進修計畫，我會好好把握。";
   // 三-2
-  const lr=(s.learn||[]).length?J(s.learn):"需要具備專業技能";
-  const chs=(s.ch||[]).length?J(s.ch):"人力銀行";
+  const lr0=many(s,"learn"); const lr=lr0.length?lr0.join("、"):"需要具備專業技能";
+  const chs=ch.length?ch.join("、"):"人力銀行";
   A.c2 = s.hunt=="applied" ? `復職期間我曾透過${chs}應徵${P(s.huntJ,"職缺")}約${P(s.huntN,"次數")}次，發現${lr}，所以決定先進修，再積極求職。`
     : s.hunt=="looked" ? `我曾在${chs}看過${P(s.huntJ,"職缺")}的職缺，發現多數${lr}，所以先進修做好準備。`
     : s.hunt=="none" ? "我還沒有正式求職，打算先完成課程、補強能力後，再積極找工作。" : P("","求職經驗");
   // 四
-  const imp=(s.imp||[]).length?J(s.imp):P("","重要性");
-  const res=(s.res||[]).length?J(s.res):"就業服務站的就業諮詢";
+  const imp0=many(s,"imp"); const imp=imp0.length?imp0.join("、"):P("","重要性");
+  const res0=many(s,"res"); const res=res0.length?res0.join("、"):"就業服務站的就業諮詢";
   A.d = pick([`參加這次自主訓練，是我${imp}的重要一步。除了課程之外，我也會運用${res}，讓自己順利回到職場。`,
               `對我來說，這次自主訓練是${imp}的重要開始。結訓後我也會善用${res}，積極找到合適的工作。`],n,2);
   return A;
@@ -264,9 +276,11 @@ function qHTML(q){
   if(q.type=="text") return `<div class="q">${lab}<input type="text" data-k="${q.k}" value="${esc(S[q.k])}" placeholder="${esc(q.ph||"")}"></div>`;
   if(q.type=="one"||q.type=="many"){
     const cur=S[q.k];
-    return `<div class="q">${lab}<div class="chips">${q.opts.map(([v,l])=>{
+    const opts=q.o?q.opts.concat([["__o","其他"]]):q.opts;
+    const oOn=q.o&&(q.type=="one"?cur=="__o":(cur||[]).includes("__o"));
+    return `<div class="q">${lab}<div class="chips">${opts.map(([v,l])=>{
       const on=q.type=="one"?cur==v:(cur||[]).includes(v);
-      return `<button class="chip${on?" on":""}" data-${q.type}="${q.k}" data-v="${esc(v)}">${esc(l)}</button>`}).join("")}</div></div>`;
+      return `<button class="chip${on?" on":""}" data-${q.type}="${q.k}" data-v="${esc(v)}">${esc(l)}</button>`}).join("")}</div>${oOn?`<input type="text" data-k="${q.k}O" value="${esc(S[q.k+"O"])}" placeholder="${esc(q.o)}">`:""}</div>`;
   }
   if(q.type=="tchips") return `<div class="q">${lab}<div class="chips">${q.opts.map(o=>`<button class="chip${S[q.k]==o?" on":""}" data-fill="${q.k}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div><input type="text" data-k="${q.k}" value="${esc(S[q.k])}" placeholder="${esc(q.ph||"或自己寫")}"></div>`;
   if(q.type=="purp"){
@@ -287,7 +301,7 @@ function qHTML(q){
 function missing(){
   const m=[];
   if(!S.name)m.push("姓名");
-  if(!S.care)m.push("上課時的照顧安排");
+  if(!S.care)m.push("上課期間的安排");
   if(!S.job)m.push("想做的工作");
   if(!S.area)m.push("想工作的區域");
   if(!S.when)m.push("多久開始工作");
