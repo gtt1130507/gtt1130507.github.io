@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自主訓練計畫書｜手機填寫</title>
+<style>
+:root{--navy:#1B3358;--gold:#E8A020;--teal:#1F8A8A;--bg:#F4F6FA;--line:#D9DFEA;--ink:#22303F;--mute:#6B7787}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;font-size:17px;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:14px 18px 12px}
+header h1{margin:0;font-size:19px}
+header p{margin:2px 0 0;font-size:13px;opacity:.8}
+.bar{height:6px;background:#2C4A78}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+main{max-width:640px;margin:0 auto;padding:16px 14px 120px}
+.step-t{font-size:13px;color:var(--mute);margin:4px 0}
+h2{margin:0 0 4px;font-size:22px;color:var(--navy)}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.q{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(20,40,80,.08)}
+.q label.t{display:block;font-weight:700;margin-bottom:8px}
+.q .sub{font-size:13px;color:var(--mute);font-weight:400}
+input[type=text],input[type=number]{width:100%;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit}
+input:focus{outline:none;border-color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:16px;font-family:inherit;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.chips+input{margin-top:10px}
+.cat{font-size:13px;color:var(--mute);margin:10px 0 6px}
+.purp{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font-size:16px;font-family:inherit;color:var(--ink)}
+.purp.on{border-color:var(--teal);background:#E7F4F4}
+.blank{display:inline-block;width:7.5em;font-size:16px;padding:2px 6px;border:none;border-bottom:2px solid var(--teal);border-radius:0;background:transparent;font-family:inherit}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;justify-content:center}
+nav button{flex:1;max-width:300px;font-size:18px;padding:12px;border-radius:12px;border:none;font-family:inherit;font-weight:700}
+.b1{background:var(--navy);color:#fff}.b2{background:#E6EAF1;color:var(--navy)}
+.big{display:block;width:100%;font-size:18px;padding:14px;border-radius:12px;border:none;font-family:inherit;font-weight:700;margin:10px 0}
+.line{background:#06C755;color:#fff}.copy{background:#E6EAF1;color:var(--navy)}
+.warn{background:#FFF4DE;border-left:4px solid var(--gold);padding:10px 12px;border-radius:8px;font-size:15px}
+.copybox{background:#fff;border:2px dashed var(--gold);border-radius:12px;padding:12px 14px}
+.copybox b{color:var(--navy)}
+mark{background:#FFF0A8;color:inherit}
+/* 計畫書紙張 */
+.paper{background:#fff;max-width:21cm;margin:14px auto;padding:2cm 2.2cm;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.doc{font-family:"DFKai-SB","標楷體","BiauKai","Kaiti TC","TW-Kai",serif;font-size:12pt;line-height:1.75;color:#000}
+.doc h3{font-size:16pt;text-align:center;margin:0 0 4pt;font-weight:700}
+.doc .who{text-align:right;margin:0 0 6pt}
+.doc h4{font-size:12pt;margin:10pt 0 2pt;font-weight:700}
+.doc .it{margin:4pt 0 0;break-after:avoid;page-break-after:avoid}
+.doc h4{break-after:avoid;page-break-after:avoid}
+.doc .ans{break-inside:avoid}
+.doc .ans{margin:0 0 0 2em;text-indent:0}
+.doc .ans[contenteditable]:focus{outline:1px dashed #999}
+.mobile .paper{padding:18px 16px;margin:8px 0;border-radius:10px}
+.tool{max-width:21cm;margin:12px auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tool button{font-size:16px;padding:9px 16px;border-radius:10px;border:none;background:var(--navy);color:#fff;font-family:inherit;cursor:pointer}
+.tool .note{font-size:14px;color:var(--mute)}
+.check{max-width:21cm;margin:0 auto 6px;background:#FFF8E6;border:1px solid #F0D48A;border-radius:10px;padding:10px 14px;font-size:14px}
+textarea{width:100%;min-height:140px;font-size:14px;padding:10px;border-radius:10px;border:1.5px solid var(--line)}
+@page{size:A4;margin:2cm 2.2cm}
+@media print{
+  body{background:#fff}
+  header,.bar,nav,.tool,.check,.noprint,.adminbox{display:none!important}
+  main{padding:0;max-width:none}
+  .paper{box-shadow:none;margin:0;padding:0;max-width:none}
+  .paper+.paper{page-break-before:always}
+  mark{background:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== 課程設定：講師課綱來了之後，只要改這一段 ===== */
+const C = {
+  org: "社團法人台灣共好成就公益服務協會",
+  course: "",          // 課程名稱
+  period: "",          // 例：116年3月7日至116年3月8日，共16小時
+  field: "",           // 課程領域，例：社群行銷
+  skills: "",          // 課程教的技能，例：短影音拍攝剪輯、社群文案
+  relevance: "",       // 課程跟就業的關係（一句話），空白就用通用句
+  jobs: ["行政助理","門市銷售","社群小編","電商客服","櫃台接待","美業助理","餐飲服務","活動企劃"],
+  contact: "林敬茂理事長 0937-232-471",
+  lineOA: "@933kyoew"   // 協會官方 LINE ID
+};
+/* ============================================== */
+
+const PURPOSES = [
+ ["想重回職場",["想學一技之長，結訓後找＿的工作，重回職場。","離開職場＿年，想更新技能，增加找到工作的機會。","孩子已經上學，有時間進修，希望在＿區找到工作。","照顧家人告一段落，想重新回到職場。","想先學好技能，再找穩定的工作。"]],
+ ["想轉換跑道",["對＿有興趣，想學專業知識，轉到相關工作。","原本做＿，想學新技能，換一個工作方向。","想從傳統產業轉到＿相關工作。","想把興趣變成專業，找相關的工作。"]],
+ ["想兼顧家庭",["想找時間彈性的工作，兼顧家庭和收入。","想找離家近的工作，方便照顧孩子。","想學可以在家接案的技能，兼顧家庭。"]],
+ ["想提升自己",["想取得結訓證明，求職時更有競爭力。","想學新的數位工具，跟上職場需求。","想補強＿能力，讓履歷更完整。","想累積專業經驗，提高求職時的薪資條件。"]],
+ ["想發展或創業",["想學專業技能，未來在＿領域發展。","想學實務技能，先就業累積經驗，再考慮創業。","想增加收入，改善家庭經濟。","想建立自信，重新找到自己的工作價值。"]]
+];
+const PURP_FLAT = PURPOSES.flatMap(g=>g[1]);
+const SKILLS = [
+ ["數位社群",["IG／FB／Threads 經營","短影音拍攝剪輯","直播帶貨","蝦皮／網拍開店","LINE 官方帳號經營","團購主揪團"]],
+ ["設計影音",["Canva 設計","修圖","攝影","影片剪輯","簡報製作","插畫手繪"]],
+ ["AI 與電腦",["AI 工具應用","Word／Excel／PowerPoint","Google 雲端協作","打字快速"]],
+ ["行政商務",["行政助理","會計記帳","資料建檔","電話客服","活動企劃","秘書排程"]],
+ ["服務銷售",["門市銷售","櫃台接待","收銀","咖啡／手搖飲調製","餐飲服務","導購諮詢"]],
+ ["語言溝通",["英文","日文","韓文","台語","客語","主持口條","文案寫作"]],
+ ["美業健康",["美甲","美睫","彩妝","髮型整理","芳療按摩","瑜珈／運動教學","營養保健知識"]],
+ ["生活手作",["烘焙","料理","手作飾品","花藝","收納整理","寵物照顧"]],
+ ["教育照顧",["課輔家教","才藝教學","幼兒照顧","長輩照顧"]],
+ ["證照技能",["汽機車駕照","丙級或乙級證照","急救證照"]]
+];
+
+const STEPS = [
+ {t:"你的基本資料", h:"這頁的資料會用在計畫書的「課程選擇緣由」。", q:[
+   {k:"name",type:"text",label:"姓名",ph:"王小美"},
+   {k:"hasJob",type:"one",label:"以前有工作過嗎？",opts:[["y","有"],["n","沒有"]]},
+   {k:"ind",type:"tchips",label:"最近一份工作是什麼行業？",opts:["餐飲業","零售門市","辦公室行政","美容美髮","電子製造","服務業","補教業"],ph:"例：餐飲業",when:s=>s.hasJob=="y"},
+   {k:"title",type:"text",label:"職稱",ph:"例：門市人員",when:s=>s.hasJob=="y"},
+   {k:"yrs",type:"text",label:"做了大約幾年？",ph:"例：3",when:s=>s.hasJob=="y"},
+   {k:"edu",type:"text",label:"學校讀什麼科系？",sub:"（可不填）",ph:"例：餐飲管理"}
+ ]},
+ {t:"上課前的準備", h:"審查會看：你為什麼選這門課、家人支不支持、上課時誰照顧家人。", q:[
+   {k:"reason",type:"many",label:"為什麼選這門課？",sub:"（可複選）",opts:[["r1","和我以前的工作經驗有關"],["r2","我一直有興趣的領域"],["r3","市場上這類人才需求多"],["r4","上課時間能配合家庭"],["r5","學完可以直接用在工作上"]]},
+   {k:"care",type:"one",label:"上課那天，家裡有人需要照顧嗎？",opts:[["kid","小孩"],["elder","長輩"],["both","小孩和長輩"],["none","沒有"]]},
+   {k:"helper",type:"tchips",label:"上課時由誰幫忙照顧？",opts:["先生","爸媽","公婆","兄弟姊妹","安親班","托嬰中心"],ph:"例：先生",when:s=>s.care&&s.care!="none"},
+   {k:"trans",type:"one",label:"怎麼去上課？",opts:[["捷運","捷運"],["公車","公車"],["機車","機車"],["開車","開車"],["步行","走路"]]}
+ ]},
+ {t:"想做的工作", h:"審查最重視這一頁：要寫清楚何時、做什麼、全職或兼職、在哪裡。", q:[
+   {k:"job",type:"tchips",label:"結訓後想做什麼工作？",opts:C.jobs,ph:"例：社群小編"},
+   {k:"mode",type:"one",label:"想要的工作型態",opts:[["全職","全職"],["兼職","兼職"],["彈性排班","彈性排班"],["先就業再創業","先就業、以後創業"]]},
+   {k:"when",type:"one",label:"預計結訓後多久開始工作？",opts:[["1","1 個月內"],["3","3 個月內"],["6","6 個月內"]]},
+   {k:"hours",type:"one",label:"工作時段",opts:[["白天","白天"],["配合孩子上學的時間","配合孩子上學時間"],["可配合排班","都可以"]]},
+   {k:"area",type:"text",label:"想在哪一區工作？",ph:"例：新店區"},
+   {k:"out",type:"many",label:"上完課你希望得到什麼？",sub:"（可複選）",opts:[["o1","取得結訓證書"],["o2","學會實務技能"],["o3","完成作品，求職時能展示"],["o4","面試更有信心"],["o5","這個領域缺人，比較好找工作"]]}
+ ]},
+ {t:"上班後的安排", h:"審查會看：上班後家裡怎麼安排、你打算怎麼找工作。", q:[
+   {k:"after",type:"tchips",label:"上班後由誰幫忙照顧或接送？",opts:["先生","爸媽","公婆","安親班","托嬰中心","課後班"],ph:"例：安親班",when:s=>s.care&&s.care!="none"},
+   {k:"resume",type:"one",label:"履歷準備好了嗎？",opts:[["y","已經有了"],["n","結訓前會寫好"]]},
+   {k:"ch",type:"many",label:"會用哪些方式找工作？",sub:"（可複選）",opts:[["台灣就業通","台灣就業通"],["就業服務站","就業服務站"],["104／1111 人力銀行","104／1111"],["親友介紹","親友介紹"],["社群平台徵才","FB／IG 徵才"]]}
+ ]},
+ {t:"離開職場這段時間", h:"有學過東西、找過工作都可以寫，沒有也沒關係。", q:[
+   {k:"self",type:"many",label:"這段時間有學過什麼嗎？",sub:"（可複選）",opts:[["社區大學課程","社區大學"],["線上課程","線上課程"],["志工服務","志工"],["證照考試","考證照"],["自學","自己看影片學"],["none","沒有"]]},
+   {k:"selfD",type:"text",label:"學了什麼？",ph:"例：Canva 設計",when:s=>s.self&&s.self.length&&!s.self.includes("none")},
+   {k:"hunt",type:"one",label:"這段時間有找過工作嗎？",opts:[["applied","有去應徵"],["looked","只有看過職缺"],["none","還沒有"]]},
+   {k:"huntJ",type:"text",label:"應徵或看過什麼職缺？",ph:"例：行政助理",when:s=>s.hunt&&s.hunt!="none"},
+   {k:"huntN",type:"text",label:"大約應徵幾次？",ph:"例：3",when:s=>s.hunt=="applied"},
+   {k:"learn",type:"many",label:"找工作時發現什麼？",sub:"（可複選）",opts:[["需要專業技能","需要專業技能"],["需要數位工具能力","需要數位能力"],["需要相關證照或經驗","需要證照或經驗"],["工作時間要能配合家庭","時間要配合家庭"]],when:s=>s.hunt&&s.hunt!="none"}
+ ]},
+ {t:"補充（加分題）", h:"寫出這次訓練對你的意義，還有你會用哪些資源。", q:[
+   {k:"imp",type:"many",label:"這次上課對你為什麼重要？",sub:"（可複選）",opts:[["重返職場","重返職場"],["分擔家計","分擔家計"],["重拾自信","重拾自信"],["給孩子做好榜樣","給孩子做榜樣"]]},
+   {k:"res",type:"many",label:"上完課，還會用哪些資源？",sub:"（可複選）",opts:[["就業服務站的就業諮詢","就業服務站諮詢"],["台灣就業通的職缺媒合","台灣就業通"],["再就業獎勵","再就業獎勵"],["協會的就業資訊","協會就業資訊"]]}
+ ]},
+ {t:"確認並傳給協會", h:"", q:[]}
+];
+
+/* ===== 工具 ===== */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const J=a=>a.filter(Boolean).join("、");
+const P=(v,label)=>v?esc(v):`<mark>（${label}）</mark>`;
+function seed(s){let h=0;for(const c of (s||"x"))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);}
+function pick(arr,s,n){return arr[(seed(s)+n)%arr.length];}
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function dec(t){t=t.replace(/-/g,"+").replace(/_/g,"/");const s=atob(t);const b=Uint8Array.from(s,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(b));}
+function load(){try{return JSON.parse(localStorage.getItem("plan_draft")||"{}")}catch(e){return{}}}
+function save(){try{localStorage.setItem("plan_draft",JSON.stringify(S))}catch(e){}}
+
+/* ===== 組計畫書 ===== */
+const TR={"捷運":"搭捷運","公車":"搭公車","機車":"騎機車","開車":"開車","步行":"走路"};
+const WHEN={"1":"1 個月","3":"3 個月","6":"6 個月"};
+function careWho(s){return {kid:"孩子",elder:"家中長輩",both:"孩子和家中長輩"}[s.care]||"";}
+function compose(s){
+  const n=s.name||"", A={};
+  const field=C.field;
+  // 一-4
+  let prev = s.hasJob=="y"
+    ? `我過去曾在${P(s.ind,"行業")}擔任${P(s.title,"職稱")}約${P(s.yrs,"年數")}年`
+    : `我過去以照顧家庭為主`;
+  if(s.edu) prev+=`，學校主修${esc(s.edu)}`;
+  const RS={r1:"課程內容和我過去的工作經驗有關，可以讓原本的能力更專業",
+            r2:`${P(field,"課程領域")}是我一直有興趣的領域`,
+            r3:`目前市場上${P(field,"課程領域")}相關人才需求多，工作機會也多`,
+            r4:"課程時間能配合家庭，讓我可以安心學習",
+            r5:"課程著重實務，學完可以直接用在工作上"};
+  const rs=(s.reason||[]).map(k=>RS[k]);
+  A.a4 = `${prev}。選擇「${P(C.course,"課程名稱")}」，是因為${rs.length?rs.join("；"):P("","選課原因")}。`;
+  // 一-5
+  const tr=TR[s.trans]||P("","交通方式");
+  A.a5 = (s.care&&s.care!="none"
+      ? `上課期間，${careWho(s)}由${P(s.helper,"照顧的人")}照顧，家人都支持我進修。`
+      : s.care=="none" ? "家中目前沒有需要照顧的家人，時間可以完全配合課程。" : P("","照顧安排"))
+    + pick([`我會${tr}上課，已經把上課時間排進行程，確保能全程參訓。`,
+            `上課當天我會${tr}前往，已提前安排好時間，能夠全程參與課程。`],n,1);
+  // 一-6
+  const OS={o1:"完成課程並取得結訓證書",o2:`學會${P(C.skills,"課程技能")}等實務技能`,o3:"完成課堂實作，作為求職時的作品",o4:"提升求職競爭力，面試時更有信心",o5:`${P(field,"課程領域")}市場缺人，結訓後更容易找到工作`};
+  const os=(s.out||[]).map(k=>OS[k]);
+  A.a6 = `預期參加課程後能${os.length?os.join("；"):P("","預期成效")}。`;
+  // 二-1
+  A.b1 = `我未來想從事${P(s.job,"想做的工作")}的工作。` + (C.relevance? esc(C.relevance)
+      : "這次課程所學的內容，正是這類工作需要的能力，結訓後可以直接運用在求職和工作上。");
+  // 二-2
+  let b2 = (s.care&&s.care!="none")
+      ? `上班後，${careWho(s)}由${P(s.after,"照顧或接送的人")}協助照顧和接送，讓我能安心工作。`
+      : "我可以配合公司的上班時間。";
+  b2 += s.resume=="y" ? "我已經準備好履歷，會再加入這次課程的學習成果，" : "我會在結訓前完成履歷，並加入這次課程的學習成果，";
+  b2 += `求職時會透過${(s.ch||[]).length?J(s.ch):P("","求職管道")}找工作。`;
+  A.b2=b2;
+  // 二-3
+  const mode = s.mode=="先就業再創業" ? "全職" : s.mode;
+  let b3 = `我預計結訓後${WHEN[s.when]||P("","幾個月")}內就業，希望從事${P(s.job,"想做的工作")}，以${P(mode,"全職或兼職")}為主，工作時段${s.hours?esc(s.hours):P("","時段")}，地點在${P(s.area,"區域")}附近，${tr}通勤。`;
+  if(s.mode=="先就業再創業") b3+="我會先就業累積實務經驗，未來再評估創業的可能。";
+  A.b3=b3;
+  // 三-1
+  const self=(s.self||[]).filter(x=>x!="none");
+  A.c1 = (!s.self||!s.self.length) ? P("","自我提升") :
+    self.length ? `離開職場期間，我曾參加${J(self)}${s.selfD?`，學習${esc(s.selfD)}`:""}，持續讓自己跟上職場。這次希望再加強專業能力，讓所學能用在工作上。`
+    : "離開職場期間，我以照顧家庭為主，這次是我重返職場的第一個進修計畫，我會好好把握。";
+  // 三-2
+  const lr=(s.learn||[]).length?J(s.learn):"需要具備專業技能";
+  const chs=(s.ch||[]).length?J(s.ch):"人力銀行";
+  A.c2 = s.hunt=="applied" ? `復職期間我曾透過${chs}應徵${P(s.huntJ,"職缺")}約${P(s.huntN,"次數")}次，發現${lr}，所以決定先進修，再積極求職。`
+    : s.hunt=="looked" ? `我曾在${chs}看過${P(s.huntJ,"職缺")}的職缺，發現多數${lr}，所以先進修做好準備。`
+    : s.hunt=="none" ? "我還沒有正式求職，打算先完成課程、補強能力後，再積極找工作。" : P("","求職經驗");
+  // 四
+  const imp=(s.imp||[]).length?J(s.imp):P("","重要性");
+  const res=(s.res||[]).length?J(s.res):"就業服務站的就業諮詢";
+  A.d = pick([`參加這次自主訓練，是我${imp}的重要一步。除了課程之外，我也會運用${res}，讓自己順利回到職場。`,
+              `對我來說，這次自主訓練是${imp}的重要開始。結訓後我也會善用${res}，積極找到合適的工作。`],n,2);
+  return A;
+}
+function purpText(s){
+  if(s.purp==null) return "";
+  const parts=PURP_FLAT[s.purp].split("＿");const bl=s.pb||[];
+  return parts.map((p,i)=>esc(p)+(i<parts.length-1?(bl[i]?esc(bl[i]):"＿＿＿"):"")).join("");
+}
+function skillText(s){return J([...(s.sk||[]),s.skO]);}
+
+function docHTML(s,edit){
+  const A=compose(s), ce=edit?' contenteditable="true"':'';
+  const it=(t,a)=>`<p class="it">${t}</p><p class="ans"${ce}>${a}</p>`;
+  return `<div class="paper"><div class="doc">
+  <h3>婦女再就業獎勵實施要點-自主訓練計畫書</h3>
+  <p class="who">申請人：${P(s.name,"姓名")}</p>
+  <h4>一、自主訓練課程規劃與準備</h4>
+  ${it("1.規劃課程機構名稱：",esc(C.org))}
+  ${it("2.規劃課程名稱：",P(C.course,"課程名稱"))}
+  ${it("3.規劃課程期程及課程時數：",P(C.period,"期程與時數"))}
+  ${it("4.課程選擇緣由：",A.a4)}
+  ${it("5.進修前準備規劃：",A.a5)}
+  ${it("6.預期成效：",A.a6)}
+  <h4>二、自主訓練課程與未來就業相關性及就業規劃</h4>
+  ${it("1.規劃課程與未來就業之相關性：",A.b1)}
+  ${it("2.就業前準備規劃：",A.b2)}
+  ${it("3.未來就業規劃：",A.b3)}
+  <h4>三、復職期間自我提升或求職經驗</h4>
+  ${it("1.復職期間自我提升：",A.c1)}
+  ${it("2.復職期間求職經驗：",A.c2)}
+  <h4>四、其他補充事項</h4>
+  <p class="ans"${ce}>${A.d}</p>
+  </div></div>`;
+}
+
+/* ===== 學員填寫頁 ===== */
+let S=load(), step=S._step||0;
+function setK(k,v){S[k]=v;save();}
+function qHTML(q){
+  if(q.when&&!q.when(S)) return "";
+  const lab=`<label class="t">${q.label}${q.sub?` <span class="sub">${q.sub}</span>`:""}</label>`;
+  if(q.type=="text") return `<div class="q">${lab}<input type="text" data-k="${q.k}" value="${esc(S[q.k])}" placeholder="${esc(q.ph||"")}"></div>`;
+  if(q.type=="one"||q.type=="many"){
+    const cur=S[q.k];
+    return `<div class="q">${lab}<div class="chips">${q.opts.map(([v,l])=>{
+      const on=q.type=="one"?cur==v:(cur||[]).includes(v);
+      return `<button class="chip${on?" on":""}" data-${q.type}="${q.k}" data-v="${esc(v)}">${esc(l)}</button>`}).join("")}</div></div>`;
+  }
+  if(q.type=="tchips") return `<div class="q">${lab}<div class="chips">${q.opts.map(o=>`<button class="chip${S[q.k]==o?" on":""}" data-fill="${q.k}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div><input type="text" data-k="${q.k}" value="${esc(S[q.k])}" placeholder="${esc(q.ph||"或自己寫")}"></div>`;
+  if(q.type=="purp"){
+    let h=`<div class="q">${lab}`;
+    let idx=0;
+    PURPOSES.forEach(([g,arr])=>{h+=`<div class="cat">${g}</div>`;arr.forEach(t=>{const i=idx++;const on=S.purp===i;
+      if(on){const parts=t.split("＿");h+=`<div class="purp on">${parts.map((p,j)=>esc(p)+(j<parts.length-1?`<input class="blank" data-pb="${j}" value="${esc((S.pb||[])[j])}" placeholder="填這裡">`:"")).join("")}</div>`;}
+      else h+=`<button class="purp" data-purp="${i}">${esc(t.replace(/＿/g,"＿＿"))}</button>`;});});
+    return h+"</div>";
+  }
+  if(q.type=="skills"){
+    let h=`<div class="q">${lab}`;
+    SKILLS.forEach(([g,arr])=>{h+=`<div class="cat">${g}</div><div class="chips">${arr.map(o=>`<button class="chip${(S.sk||[]).includes(o)?" on":""}" data-many="sk" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;});
+    return h+"</div>";
+  }
+  return "";
+}
+function missing(){
+  const m=[];
+  if(!S.name)m.push("姓名");
+  if(!S.care)m.push("上課時的照顧安排");
+  if(!S.job)m.push("想做的工作");
+  if(!S.area)m.push("想工作的區域");
+  if(!S.when)m.push("多久開始工作");
+  return m;
+}
+function renderFill(){
+  const st=STEPS[step], total=STEPS.length;
+  let body;
+  if(step==total-1){
+    const m=missing();
+    body=`${m.length?`<div class="warn">還沒填：${m.join("、")}。可以按「上一步」回去補。</div>`:""}
+    <div class="q"><label class="t">① 看一下你的計畫書</label><p class="hint">內容是用你的選擇組成的。如果有不符合你實際情況的地方，回上一步修改。黃色的地方由協會補上。</p>
+      <div class="mobile">${docHTML(S,false)}</div></div>
+    <div class="q"><label class="t">② 確認沒問題，傳給協會</label>
+      <button class="big line" id="sendLine">傳到協會官方 LINE</button>
+      <button class="big copy" id="copyLink">複製連結（LINE 打不開時用）</button>
+      <p class="hint">按下後會打開協會官方 LINE，訊息已經填好，再按「傳送」就完成。協會印好計畫書後，送件前會傳給你確認。</p></div>`;
+  } else body=st.q.map(qHTML).join("");
+  $("#app").innerHTML=`<header><h1>自主訓練計畫書｜手機填寫</h1><p>${esc(C.org)}</p></header>
+  <div class="bar"><i style="width:${(step+1)/total*100}%"></i></div>
+  <main><p class="step-t">第 ${step+1} 步，共 ${total} 步</p><h2>${st.t}</h2>${st.h?`<p class="hint">${st.h}</p>`:""}${body}
+  <p class="hint" style="margin-top:20px">有問題請問現場人員，或洽 ${esc(C.contact)}</p></main>
+  <nav>${step>0?'<button class="b2" id="prev">上一步</button>':""}${step<total-1?'<button class="b1" id="next">下一步</button>':""}</nav>`;
+}
+function linkURL(){
+  const d={...S};delete d._step;
+  return location.href.split("#")[0]+"#d="+enc(d);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||mode!="fill")return;
+  if(b.dataset.one){const k=b.dataset.one;setK(k,S[k]==b.dataset.v?null:b.dataset.v);renderFill();return;}
+  if(b.dataset.many){const k=b.dataset.many;let a=(S[k]||[]).slice();const v=b.dataset.v;
+    if(k=="self"&&v=="none")a=a.includes("none")?[]:["none"];
+    else{a=a.filter(x=>x!="none");a=a.includes(v)?a.filter(x=>x!=v):a.concat(v);}
+    setK(k,a);renderFill();return;}
+  if(b.dataset.fill){setK(b.dataset.fill,b.dataset.v);renderFill();return;}
+  if(b.dataset.purp!=null){setK("purp",+b.dataset.purp);setK("pb",[]);renderFill();return;}
+  if(b.id=="next"){step++;S._step=step;save();renderFill();scrollTo(0,0);return;}
+  if(b.id=="prev"){step--;S._step=step;save();renderFill();scrollTo(0,0);return;}
+  if(b.id=="sendLine"){const t=`【計畫書】${S.name||""}\n${linkURL()}`;location.href="https://line.me/R/oaMessage/"+encodeURIComponent(C.lineOA)+"/?"+encodeURIComponent(t);return;}
+  if(b.id=="copyLink"){const u=linkURL();
+    (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent="已複製！貼到 LINE 傳給協會";})
+    .catch(()=>{prompt("請長按複製這個連結：",u);});return;}
+});
+document.addEventListener("input",e=>{
+  if(mode!="fill")return;const el=e.target;
+  if(el.dataset.k){S[el.dataset.k]=el.value;save();
+    document.querySelectorAll(`[data-fill="${el.dataset.k}"]`).forEach(c=>c.classList.toggle("on",c.dataset.v==el.value));}
+  if(el.dataset.pb!=null){const a=(S.pb||[]).slice();a[+el.dataset.pb]=el.value;S.pb=a;save();}
+});
+
+/* ===== 協會端：開連結看計畫書／批次列印 ===== */
+function checkBox(s){
+  return `<div class="check noprint"><b>核對紙本申請表（${esc(s.name||"")}）</b>　參加目的：${purpText(s)||"未選"}　｜　專長：${esc(skillText(s))||"未選"}</div>`;
+}
+function renderDocs(list){
+  $("#app").innerHTML=`<main style="max-width:none">
+   <div class="tool"><button onclick="print()">列印／存成 PDF</button>
+   <span class="note">共 ${list.length} 份。計畫書內文可以直接點進去修改，黃色是還沒填的地方（列印時不會有底色）。</span></div>
+   ${list.map(s=>docHTML(s,true)).join("")}</main>`;
+}
+function renderAdmin(){
+  $("#app").innerHTML=`<header><h1>協會後台｜批次列印計畫書</h1><p>把學員用 LINE 傳來的連結全部貼進來</p></header>
+  <main class="adminbox"><div class="q"><label class="t">貼上學員的連結（可以一次貼很多個）</label>
+  <textarea id="paste" placeholder="把 LINE 聊天裡的訊息整段複製貼上也可以"></textarea>
+  <button class="big copy" id="go" style="background:var(--navy);color:#fff">產生計畫書</button><p id="msg" class="hint"></p></div></main>`;
+  $("#go").onclick=()=>{
+    const codes=[...$("#paste").value.matchAll(/#d=([A-Za-z0-9_-]+)/g)].map(m=>m[1]);
+    const list=[];codes.forEach(c=>{try{list.push(dec(c))}catch(e){}});
+    if(!list.length){$("#msg").textContent="找不到連結，請確認有貼到完整的連結。";return;}
+    renderDocs(list);
+  };
+}
+
+let mode="fill";
+function route(){
+  const h=location.hash;
+  if(h.startsWith("#d=")){mode="doc";try{renderDocs([dec(h.slice(3))])}catch(e){$("#app").innerHTML="<main><p>連結不完整，請學員重新傳一次。</p></main>";}}
+  else if(h=="#admin"){mode="admin";renderAdmin();}
+  else{mode="fill";renderFill();}
+}
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
