@@ -4,24 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>課程專區｜台灣共好成就公益服務協會</title>
-<meta name="description" content="台灣共好成就公益服務協會開設的課程：報名資訊、課程簡章與線上填寫。">
+<meta name="description" content="台灣共好成就公益服務協會的課程：就業課程、企業內訓、公益講座，分北區與中區。">
 <link rel="icon" href="../img/icon.png">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header class="hero">
-  <img src="../img/knot.png" alt="協會標誌">
-  <h1>課程專區</h1>
-  <p>社團法人台灣共好成就公益服務協會</p>
+<header class="photohero" style="background-image:url(../img/s3.jpg);min-height:300px">
+  <div class="in">
+    <img class="logo" src="../img/knot.png" alt="協會標誌">
+    <h1>課程專區</h1>
+    <p>就業課程・企業內訓・公益講座</p>
+  </div>
 </header>
 <main>
-  <h2 style="--c:var(--pink)">開放中的課程</h2>
+  <div class="chips" style="margin-top:18px" id="zones">
+    <button class="chip on" data-z="all">全部地區</button>
+    <button class="chip" data-z="北區">北區</button>
+    <button class="chip" data-z="中區">中區</button>
+  </div>
 
-  <div class="card" style="border-top:6px solid var(--pink)">
-    <span class="tag">招生準備中</span>
+  <h2 style="--c:var(--pink)">就業課程</h2>
+  <p class="sec-intro">配合政府就業計畫，幫助想重回職場的人學一技之長。</p>
+  <div class="card course" data-zone="北區" style="border-top:6px solid var(--pink)">
+    <span class="tag">招生準備中</span><span class="zone">北區・台北</span>
     <h3 style="margin:8px 0 4px;font-size:20px;color:var(--navy)">婦女再就業 自主訓練課程</h3>
-    <p style="margin:0 0 6px">課程名稱、上課日期與地點，將在簡章公布。</p>
-    <p class="note" style="margin:0 0 14px">符合資格的學員，結訓後可依勞動部「婦女再就業獎勵」申請自主訓練獎勵；申請條件與金額以勞動部公告為準。</p>
+    <p style="margin:0 0 4px">課程名稱、上課日期與地點，將在簡章公布。</p>
+    <p class="note" style="margin:0">符合資格的學員，結訓後可依勞動部「婦女再就業獎勵」申請自主訓練獎勵；申請條件與金額以勞動部公告為準。</p>
+    <div class="steps" style="--c:var(--pink)">
+      <div><i>1</i>參加說明會</div><div><i>2</i>填寫計畫書</div><div><i>3</i>上課結訓</div><div><i>4</i>申請獎勵</div>
+    </div>
     <div class="btns col">
       <a class="btn" style="--c:var(--pink)" href="plan/">填寫計畫書</a>
       <a class="btn off">課程簡章（即將公布）</a>
@@ -29,9 +40,32 @@
     </div>
     <p class="note" style="margin:12px 0 0">填寫計畫書請在說明會現場，由工作人員帶著一起完成。</p>
   </div>
+  <div class="empty zone-empty" hidden>這個地區目前沒有開放中的就業課程。</div>
+
+  <h2 style="--c:var(--teal)">企業內訓</h2>
+  <p class="sec-intro">由林敬茂理事長帶領，以遊戲體驗方式進行團隊溝通、信任共識與績效管理課程。</p>
+  <div class="card" style="border-top:6px solid var(--teal)">
+    <p style="margin:0 0 12px">企業、機關與團體歡迎洽詢包班課程，北區、中區皆可安排。</p>
+    <div class="btns"><a class="btn" style="--c:var(--teal)" href="https://line.me/R/oaMessage/@933kyoew/?%E6%88%91%E6%83%B3%E6%B4%BD%E8%A9%A2%E4%BC%81%E6%A5%AD%E5%85%A7%E8%A8%93">LINE 洽詢企業內訓</a></div>
+  </div>
+
+  <h2 style="--c:var(--pur)">公益講座</h2>
+  <p class="sec-intro">生命教育、照顧者關懷與親子公益活動。</p>
+  <div class="empty">目前沒有開放報名的講座，最新活動會公布在協會官方 LINE 與 Facebook。</div>
 
   <a class="back" href="../">← 回到關於協會</a>
 </main>
 <footer>有問題請洽：林敬茂理事長 <a href="tel:0937232471">0937-232-471</a><br>或在協會官方 LINE 留言</footer>
+<script>
+{
+  const chips=document.querySelectorAll("#zones .chip");
+  chips.forEach(c=>c.addEventListener("click",()=>{
+    chips.forEach(x=>x.classList.toggle("on",x===c));
+    const z=c.dataset.z; let shown=0;
+    document.querySelectorAll(".course").forEach(el=>{const ok=z=="all"||el.dataset.zone==z;el.hidden=!ok;if(ok)shown++;});
+    document.querySelector(".zone-empty").hidden=shown>0;
+  }));
+}
+</script>
 </body>
 </html>
