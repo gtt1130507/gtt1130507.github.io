@@ -114,6 +114,14 @@ nav button{border-radius:999px}
 @media print{.doc h4,.doc .it{break-after:avoid;page-break-after:avoid}.doc .ans{break-inside:avoid;page-break-inside:avoid;orphans:3;widows:3}}
 
 @media print{html,body{background:#fff!important;background-image:none!important}main,.paper,.doc{background:#fff!important}}
+
+.q.miss{box-shadow:0 0 0 3px #F06A8C,0 8px 20px rgba(237,51,100,.15)!important}
+.q.miss label.t::after{content:"還沒填";white-space:nowrap;flex:none;margin-left:auto;font-size:12px;color:#fff;background:#ED3364;border-radius:999px;padding:2px 9px}
+.miss-box{background:#FFF0F3!important;border-left:4px solid #ED3364!important}
+.goto{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:8px 0 0;padding:10px 12px;border:none;border-radius:12px;background:#fff;font:inherit;font-size:15px;color:var(--ink);box-shadow:0 2px 8px rgba(27,51,88,.08);cursor:pointer}
+.goto span{flex:none;font-size:12px;font-weight:700;color:#fff;background:#ED3364;border-radius:999px;padding:2px 8px}
+.goto::after{content:"›";margin-left:auto;font-size:20px;color:#ED3364}
+.ok-box{background:#E9F7EF;border-left:4px solid #3C9A5F;border-radius:12px;padding:12px 14px;font-weight:700;color:#2C7A49}
 </style>
 </head>
 <body>
@@ -161,7 +169,7 @@ const STEPS = [
    {k:"ind",type:"tchips",label:"最近一份工作是什麼行業？",opts:["餐飲業","零售門市","百貨專櫃","辦公室行政","美容美髮美甲","電子科技業","傳統製造業","物流倉儲","電商網購","廣告行銷","設計印刷","金融保險","房仲不動產","旅遊飯店","補教教育","醫療院所","長照社福","客服中心","營建工程","公家機關","自家經營"],ph:"或自己寫，例：農業",when:s=>s.hasJob=="y"},
    {k:"title",type:"tchips",label:"職稱",opts:["門市人員","行政助理","會計","客服人員","業務","作業員","店長","廚師／廚助","美容師","保母","櫃台人員","專員","主管"],ph:"或自己寫，例：倉管人員",when:s=>s.hasJob=="y"},
    {k:"yrs",type:"text",label:"做了大約幾年？",ph:"例：3",when:s=>s.hasJob=="y"},
-   {k:"edu",type:"text",label:"學校讀什麼科系？",sub:"（可不填）",ph:"例：餐飲管理"}
+   {k:"edu",type:"text",opt:1,label:"學校讀什麼科系？",sub:"（可不填）",ph:"例：餐飲管理"}
  ]},
  {t:"上課前的準備", h:"審查會看：你為什麼選這門課、上課期間有沒有安排好。", q:[
    {k:"reason",type:"many",label:"為什麼選這門課？",sub:"（可複選）",opts:[["r1","和我以前的工作經驗有關"],["r2","我一直有興趣的領域"],["r3","市場上這類人才需求多"],["r4","上課時間能配合我的生活"],["r5","學完可以直接用在工作上"],["r6","講師有業界實務經驗"],["r7","上課地點交通方便"],["r8","想跟上數位和新趨勢"],["r9","朋友推薦，也了解過課程"],["r10","想為轉換跑道做準備"]],o:"例：想把興趣變成工作"},
@@ -186,7 +194,7 @@ const STEPS = [
  ]},
  {t:"離開職場這段時間", h:"有學過東西、找過工作都可以寫，沒有也沒關係。", q:[
    {k:"self",type:"many",label:"這段時間有學過或做過什麼嗎？",sub:"（可複選）",opts:[["社區大學課程","社區大學"],["線上課程","線上課程"],["職訓或產業人才投資課程","職訓課程"],["證照考試","考證照"],["語言學習","學語言"],["工作坊與講座","講座／工作坊"],["讀書會或社團","讀書會／社團"],["志工服務","志工"],["打工或兼職","打工／兼職"],["網拍或接案","網拍／接案"],["擺攤或小型創業","擺攤／小創業"],["自學（看書、看影片）","自學"],["none","都沒有"]],o:"例：幫家裡的店做帳"},
-   {k:"selfD",type:"text",label:"學到或做了什麼？",ph:"例：Canva 設計、經營蝦皮賣場",when:s=>s.self&&s.self.length&&!s.self.includes("none")},
+   {k:"selfD",type:"text",opt:1,label:"學到或做了什麼？",sub:"（可不填）",ph:"例：Canva 設計、經營蝦皮賣場",when:s=>s.self&&s.self.length&&!s.self.includes("none")},
    {k:"hunt",type:"one",label:"這段時間有找過工作嗎？",opts:[["applied","有去應徵"],["looked","只有看過職缺"],["none","還沒有"]]},
    {k:"huntJ",type:"text",label:"應徵或看過什麼職缺？",ph:"例：行政助理",when:s=>s.hunt&&s.hunt!="none"},
    {k:"huntN",type:"text",label:"大約應徵幾次？",ph:"例：3",when:s=>s.hunt=="applied"},
@@ -352,30 +360,41 @@ function qHTML(q){
   }
   return "";
 }
+// 檢查學員要回答的題目（課程名稱等協會補的黃色欄位不算）
+function emptyQ(q){
+  const v=S[q.k];
+  if(q.type=="many"){if(!v||!v.length)return true;return v.includes("__o")&&!(S[q.k+"O"]||"").trim();}
+  if(q.type=="one"){if(v==null||v==="")return true;return v=="__o"&&!(S[q.k+"O"]||"").trim();}
+  return !(v||"").toString().trim();
+}
 function missing(){
   const m=[];
-  if(!S.name)m.push("姓名");
-  if(!S.care)m.push("上課期間的安排");
-  if(!S.job)m.push("想做的工作");
-  if(!S.area)m.push("想工作的區域");
-  if(!S.when)m.push("多久開始工作");
+  STEPS.forEach((st,i)=>st.q.forEach(q=>{if(q.opt||(q.when&&!q.when(S)))return;if(emptyQ(q))m.push({i,k:q.k,t:st.t,l:q.label});}));
   return m;
 }
 function renderFill(){
   const st=STEPS[step], total=STEPS.length;
   let body;
   if(step==total-1){
-    prepLink();
+    S._chk=1;save();
     const m=missing();
-    body=`${m.length?`<div class="warn">還沒填：${m.join("、")}。可以按「上一步」回去補。</div>`:""}
+    if(!m.length) prepLink();
+    body=`${m.length?`<div class="warn miss-box"><b>還有 ${m.length} 題沒填，填完才能傳送。</b><br>點下面的題目，會直接帶你回去填：
+      ${m.map(x=>`<button class="goto" data-goto="${x.i}" data-gk="${x.k}"><span>第 ${x.i+1} 步</span>${esc(x.l)}</button>`).join("")}</div>`:`<div class="ok-box">✓ 全部填好了！看過計畫書沒問題，就可以傳送。</div>`}
     <div class="q"><label class="t">看一下你的計畫書</label><p class="hint">內容是用你的選擇組成的。如果有不符合你實際情況的地方，回上一步修改。黃色的地方由協會補上。</p>
       <div class="mobile">${docHTML(S,false)}</div></div>
     <div class="q"><label class="t">確認沒問題，傳給協會</label>
-      <button class="big line" id="sendLine"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>傳到協會官方 LINE</button>
+      ${m.length?`<button class="big copy" disabled style="opacity:.6">還有 ${m.length} 題沒填，填完才能傳送</button>`:`<button class="big line" id="sendLine"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>傳到協會官方 LINE</button>`}
       <div id="pcNote" class="warn" hidden style="margin:6px 0 10px"></div>
-      <button class="big copy" id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>複製連結</button>
+      ${m.length?"":`<button class="big copy" id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>複製連結</button>`}
       <p class="hint">按下後會打開協會官方 LINE，訊息已經填好，再按「傳送」就完成。LINE 打不開時，按「複製連結」再貼到 LINE 傳給協會。協會印好計畫書後，送件前會傳給你確認。</p></div>`;
-  } else body=st.q.map(qHTML).join("");
+  } else {
+    let n=0;
+    body=st.q.map(q=>{let h=qHTML(q);if(!h)return h;const miss=S._chk&&!q.opt&&emptyQ(q);if(miss)n++;
+      return h.replace('<div class="q">',`<div class="q${miss?" miss":""}" id="q_${q.k}">`);}).join("");
+    if(n) body=`<div class="warn miss-box" style="text-align:center">這一頁還有 <b>${n}</b> 題沒填（紅框）</div>`+body;
+    if(S._chk) body+=`<button class="goto" data-goto="${total-1}" style="justify-content:center;font-weight:700"><span style="background:#3C9A5F">✓</span>填好了，回到最後一頁檢查</button>`;
+  }
   const TH=[["#2E9CA2","#6CC7CB"],["#ED3364","#F7708F"],["#E89A00","#FECD3C"],["#7B579A","#A98BC4"],["#3C9A5F","#7CC79A"],["#E0632F","#F5A15F"],["#1B3358","#4A6FA5"]][step%7];
   document.body.style.setProperty("--a",TH[0]);document.body.style.setProperty("--b",TH[1]);
   $("#app").innerHTML=`<header><div class="hd"><img src="/img/knot.png" alt="" onerror="this.remove()"><div><h1>自主訓練計畫書</h1><p>${esc(C.org)}</p></div></div></header>
@@ -383,6 +402,7 @@ function renderFill(){
   <main><p class="step-t">第 ${step+1} 步，共 ${total} 步</p><h2><span>${st.t}</span></h2>${st.h?`<p class="hint">${st.h}</p>`:""}${body}
   <p class="hint" style="margin-top:20px">有問題請問現場人員，或洽 ${esc(C.contact)}</p></main>
   <nav>${step>0?'<button class="b2" id="prev">上一步</button>':""}${step<total-1?'<button class="b1" id="next">下一步</button>':""}</nav>`;
+  if(window._gk){const el=document.getElementById("q_"+window._gk);window._gk=null;if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),50);}
 }
 
 /* ===== 短連結：選項只存編號再壓縮。注意：以後新增選項請加在該題「最後面」，舊連結才不會對錯 ===== */
@@ -428,6 +448,7 @@ document.addEventListener("click",e=>{
     setK(k,a);renderFill();return;}
   if(b.dataset.fill){setK(b.dataset.fill,b.dataset.v);renderFill();return;}
   if(b.dataset.purp!=null){setK("purp",+b.dataset.purp);setK("pb",[]);renderFill();return;}
+  if(b.dataset.goto!=null){step=+b.dataset.goto;S._step=step;save();window._gk=b.dataset.gk;renderFill();if(!window._gk)scrollTo(0,0);return;}
   if(b.id=="next"){step++;S._step=step;save();renderFill();scrollTo(0,0);return;}
   if(b.id=="prev"){step--;S._step=step;save();renderFill();scrollTo(0,0);return;}
   if(b.id=="sendLine"){const t=`【計畫書】${S.name||""}\n協會點這裡開啟計畫書：\n${linkURL()}`;
