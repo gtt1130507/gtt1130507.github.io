@@ -106,3 +106,24 @@ footer a{color:#FFE08A}
 .rv.in{opacity:1;transform:none}
 html,.band{overflow-x:clip}
 .photohero h1{font-size:clamp(22px,6.6vw,32px)}
+/* ---------- v3 buttons ---------- */
+.btn{position:relative;overflow:hidden;border-radius:18px;padding:12px 22px;letter-spacing:.5px;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--navy)) 72%,#fff),var(--c,var(--navy)) 55%);
+ box-shadow:0 5px 0 color-mix(in srgb,var(--c,var(--navy)) 70%,#000),0 12px 20px color-mix(in srgb,var(--c,var(--navy)) 30%,transparent);
+ transition:transform .12s,box-shadow .12s}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+.btn:nth-child(2)::after{animation-delay:1.8s}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--c,var(--navy)) 70%,#000),0 4px 8px color-mix(in srgb,var(--c,var(--navy)) 25%,transparent)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn .go{transition:transform .2s}.btn:hover .go{transform:translateX(4px)}
+.btn.off{background:#ECE8F0;box-shadow:none}.btn.off::after{display:none}
+/* ---------- swipe nav (desktop) ---------- */
+.swipebox{position:relative}
+.swipe{cursor:grab}.swipe.drag{cursor:grabbing;scroll-snap-type:none}
+.swipe.drag img{pointer-events:none}
+.arw{position:absolute;top:44%;z-index:3;width:46px;height:46px;border-radius:50%;border:none;background:#fff;color:var(--navy);font-size:22px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(27,51,88,.22);display:flex;align-items:center;justify-content:center}
+.arw.l{left:-8px}.arw.r{right:-8px}
+.arw:disabled{opacity:.35;cursor:default}
+@media(min-width:760px){.scard{flex:0 0 260px}.arw.l{left:-22px}.arw.r{right:-22px}}
