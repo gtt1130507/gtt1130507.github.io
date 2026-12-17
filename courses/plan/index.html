@@ -65,6 +65,40 @@ textarea{width:100%;min-height:140px;font-size:14px;padding:10px;border-radius:1
   .paper+.paper{page-break-before:always}
   mark{background:none}
 }
+
+/* ===== 活潑版外觀 ===== */
+body{background:linear-gradient(180deg,#FFF8F2,#F6F1FB 60%,#EEF8F8);background-attachment:fixed}
+header{background:linear-gradient(135deg,var(--a),var(--b));padding:16px 18px 34px;position:relative;overflow:hidden;transition:background .4s}
+header::after{content:"";position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.14)}
+header .hd{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto;position:relative;z-index:1}
+header .hd img{width:46px;height:46px;background:#fff;border-radius:50%;padding:5px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+header h1{font-size:18px}header p{font-size:12px}
+.dots{display:flex;gap:6px;justify-content:center;margin:-18px auto 0;position:relative;z-index:2}
+.dots i{width:30px;height:30px;border-radius:50%;background:#fff;color:#A5ACB8;font-style:normal;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(27,51,88,.12)}
+.dots i.done{background:#E7F4EE;color:#3C9A5F}
+.dots i.now{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;transform:scale(1.18)}
+.bar{display:none}
+main{counter-reset:q}
+.step-t{text-align:center;margin-top:14px}
+h2{text-align:center;font-size:24px}
+h2 span{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--a) 28%,transparent) 60%)}
+.hint{text-align:center}
+.q{border-radius:22px;padding:16px 16px 18px;box-shadow:0 8px 20px rgba(27,51,88,.08);position:relative;counter-increment:q}
+.q label.t{display:flex;align-items:center;gap:10px}
+.q label.t::before{content:counter(q);flex:0 0 28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
+.chip{border:2px solid #EEE9F2;background:#FAF8FC;transition:transform .12s}
+.chip:active{transform:scale(.94)}
+.chip.on{background:linear-gradient(135deg,var(--a),var(--b));border-color:transparent;color:#fff;box-shadow:0 4px 10px color-mix(in srgb,var(--a) 35%,transparent);animation:pop .25s}
+.chip.on::before{content:"✓ "}
+@keyframes pop{50%{transform:scale(1.08)}}
+input[type=text],input[type=number]{border:2px solid #EEE9F2;background:#FCFBFE;border-radius:14px}
+input:focus{border-color:var(--a)}
+nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-top:none;box-shadow:0 -6px 18px rgba(27,51,88,.08)}
+nav button{border-radius:999px}
+.b1{background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 6px 14px color-mix(in srgb,var(--a) 35%,transparent)}
+.big{border-radius:999px}
+.copybox,.warn{border-radius:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -78,7 +112,7 @@ const C = {
   field: "",           // 課程領域，例：社群行銷
   skills: "",          // 課程教的技能，例：短影音拍攝剪輯、社群文案
   relevance: "",       // 課程跟就業的關係（一句話），空白就用通用句
-  jobs: ["行政助理","門市銷售","社群小編","電商客服","櫃台接待","美業助理","餐飲服務","活動企劃"],
+  jobs: ["行政助理","門市銷售","社群小編","短影音剪輯","美編設計","電商客服","網拍助理","櫃台接待","會計助理","業務專員","活動企劃","美業助理","咖啡師","餐飲服務","烘焙助理","幼教助理","照顧服務員","物流倉管","旅遊業務","接案工作者"],
   contact: "林敬茂理事長 0937-232-471",
   lineOA: "@933kyoew"   // 協會官方 LINE ID
 };
@@ -144,8 +178,8 @@ const STEPS = [
    {k:"learn",type:"many",label:"找工作時發現什麼？",sub:"（可複選）",opts:[["需要專業技能","需要專業技能"],["需要數位工具能力","需要數位能力"],["需要相關證照或經驗","需要證照或經驗"],["工作時間要能配合自己的狀況","時間要能配合"]],o:"例：年紀有點吃虧",when:s=>s.hunt&&s.hunt!="none"}
  ]},
  {t:"補充（加分題）", h:"寫出這次訓練對你的意義，還有你會用哪些資源。", q:[
-   {k:"imp",type:"many",label:"這次上課對你為什麼重要？",sub:"（可複選）",opts:[["重返職場","重返職場"],["經濟更獨立","經濟更獨立"],["重拾自信","重拾自信"],["實現自己的目標","實現自己的目標"]],o:"例：轉換人生跑道"},
-   {k:"res",type:"many",label:"上完課，還會用哪些資源？",sub:"（可複選）",opts:[["就業服務站的就業諮詢","就業服務站諮詢"],["台灣就業通的職缺媒合","台灣就業通"],["再就業獎勵","再就業獎勵"],["協會的就業資訊","協會就業資訊"]],o:"例：同學互相介紹工作"}
+   {k:"imp",type:"many",label:"這次上課對你為什麼重要？",sub:"（可複選）",opts:[["重返職場","重返職場"],["學一技之長","學一技之長"],["轉換跑道","轉換跑道"],["有穩定收入","有穩定收入"],["經濟更獨立","經濟更獨立"],["重拾自信","重拾自信"],["實現自己的目標","實現自己的目標"],["擴展人際圈","擴展人際圈"],["讓生活更有重心","讓生活更有重心"],["為未來創業做準備","為以後創業做準備"]],o:"例：證明自己還可以"},
+   {k:"res",type:"many",label:"上完課，還會用哪些資源？",sub:"（可複選）",opts:[["就業服務站的就業諮詢","就業服務站諮詢"],["台灣就業通的職缺媒合","台灣就業通"],["再就業獎勵","再就業獎勵"],["協會的就業資訊","協會就業資訊"],["其他職訓課程（產業人才投資或職前訓練）","其他職訓課程"],["人力銀行的職缺","人力銀行"],["就業博覽會","就業博覽會"],["社群平台的徵才資訊","社群徵才社團"],["同學與講師的人脈","同學與講師人脈"],["微型創業鳳凰等創業資源","創業貸款資源"]],o:"例：里長或社區的工作機會"}
  ]},
  {t:"確認並傳給協會", h:"", q:[]}
 ];
@@ -320,9 +354,11 @@ function renderFill(){
       <button class="big copy" id="copyLink">複製連結（LINE 打不開時用）</button>
       <p class="hint">按下後會打開協會官方 LINE，訊息已經填好，再按「傳送」就完成。協會印好計畫書後，送件前會傳給你確認。</p></div>`;
   } else body=st.q.map(qHTML).join("");
-  $("#app").innerHTML=`<header><h1>自主訓練計畫書｜手機填寫</h1><p>${esc(C.org)}</p></header>
-  <div class="bar"><i style="width:${(step+1)/total*100}%"></i></div>
-  <main><p class="step-t">第 ${step+1} 步，共 ${total} 步</p><h2>${st.t}</h2>${st.h?`<p class="hint">${st.h}</p>`:""}${body}
+  const TH=[["#2E9CA2","#6CC7CB"],["#ED3364","#F7708F"],["#E89A00","#FECD3C"],["#7B579A","#A98BC4"],["#3C9A5F","#7CC79A"],["#E0632F","#F5A15F"],["#1B3358","#4A6FA5"]][step%7];
+  document.body.style.setProperty("--a",TH[0]);document.body.style.setProperty("--b",TH[1]);
+  $("#app").innerHTML=`<header><div class="hd"><img src="/img/knot.png" alt="" onerror="this.remove()"><div><h1>自主訓練計畫書</h1><p>${esc(C.org)}</p></div></div></header>
+  <div class="dots">${STEPS.map((_,i)=>`<i class="${i<step?"done":i==step?"now":""}">${i<step?"✓":i+1}</i>`).join("")}</div>
+  <main><p class="step-t">第 ${step+1} 步，共 ${total} 步</p><h2><span>${st.t}</span></h2>${st.h?`<p class="hint">${st.h}</p>`:""}${body}
   <p class="hint" style="margin-top:20px">有問題請問現場人員，或洽 ${esc(C.contact)}</p></main>
   <nav>${step>0?'<button class="b2" id="prev">上一步</button>':""}${step<total-1?'<button class="b1" id="next">下一步</button>':""}</nav>`;
 }
