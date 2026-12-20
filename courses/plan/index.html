@@ -475,9 +475,12 @@ document.addEventListener("input",e=>{
 /* ===== 列印：LINE 內建瀏覽器不能列印，先換到手機瀏覽器 ===== */
 function doPrint(){
   if(/\bLine\//i.test(navigator.userAgent)){
-    const u=new URL(location.href);u.searchParams.set("openExternalBrowser","1");location.href=u.toString();return;}
+    const u=new URL(location.href);u.searchParams.set("openExternalBrowser","1");if(isAdm())u.searchParams.set("k","gtt");location.href=u.toString();return;}
   try{window.print();}catch(e){alert("這個瀏覽器不能列印，請改用 Chrome 或 Safari 打開這個連結。");}
 }
+/* ===== 協會端：這台裝置開過 #admin 就能列印 ===== */
+function isAdm(){try{if(new URL(location.href).searchParams.get("k")==="gtt"){localStorage.setItem("gtt_adm","1");return true;}return localStorage.getItem("gtt_adm")==="1";}catch(e){return false;}}
+function setAdm(){try{localStorage.setItem("gtt_adm","1");}catch(e){}}
 /* ===== 協會端：開連結看計畫書／批次列印 ===== */
 function checkBox(s){
   return `<div class="check noprint"><b>核對紙本申請表（${esc(s.name||"")}）</b>　參加目的：${purpText(s)||"未選"}　｜　專長：${esc(skillText(s))||"未選"}</div>`;
@@ -512,8 +515,8 @@ function renderAdmin(){
 let mode="fill";
 function route(){
   const h=location.hash;document.body.classList.add("lockprint");
-  if(/^#[dp]=/.test(h)){mode="doc";decAny(h[1],h.slice(3)).then(d=>renderDocs([d])).catch(()=>{$("#app").innerHTML="<main><p>連結不完整，請學員重新傳一次。</p></main>";});}
-  else if(h=="#admin"){mode="admin";renderAdmin();}
+  if(/^#[dp]=/.test(h)){mode="doc";decAny(h[1],h.slice(3)).then(d=>renderDocs([d],isAdm())).catch(()=>{$("#app").innerHTML="<main><p>連結不完整，請學員重新傳一次。</p></main>";});}
+  else if(h=="#admin"){mode="admin";setAdm();renderAdmin();}
   else{mode="fill";renderFill();}
 }
 window.addEventListener("hashchange",route);
