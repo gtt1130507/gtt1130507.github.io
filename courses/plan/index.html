@@ -474,9 +474,42 @@ document.addEventListener("input",e=>{
 
 /* ===== 列印：LINE 內建瀏覽器不能列印，先換到手機瀏覽器 ===== */
 function doPrint(){
-  if(/\bLine\//i.test(navigator.userAgent)){
-    const u=new URL(location.href);u.searchParams.set("openExternalBrowser","1");if(isAdm())u.searchParams.set("k","gtt");location.href=u.toString();return;}
+  if(/\bLine\//i.test(navigator.userAgent)){doPrintSwitch();return;}
   try{window.print();}catch(e){alert("這個瀏覽器不能列印，請改用 Chrome 或 Safari 打開這個連結。");}
+}
+function doPrintSwitch(){
+    const u=new URL(location.href);u.searchParams.set("openExternalBrowser","1");if(isAdm())u.searchParams.set("k","gtt");location.href=u.toString();
+}
+/* ===== 下載 PDF：每位學員一個檔 ===== */
+function loadPdfLib(){
+  return window.html2pdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="html2pdf.bundle.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+}
+async function doPdf(){
+  if(/\bLine\//i.test(navigator.userAgent)){doPrintSwitch();return;}
+  const btn=$("#dlpdf"),old=btn.textContent;btn.disabled=true;btn.textContent="製作中…";
+  try{
+    await loadPdfLib();
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    for(const doc of document.querySelectorAll(".paper .doc")){
+      const c=doc.cloneNode(true);
+      c.style.cssText="width:16cm;background:#fff;color:#000;margin:0;padding:0";
+      c.querySelectorAll("mark").forEach(m=>{m.style.background="none";});
+      // 題目跟答案綁在一起，不會被切到兩頁
+      let head=null;
+      [...c.children].forEach(el=>{
+        if(el.matches("h4")){head=el;return;}
+        if(!el.matches(".ans")&&!el.matches(".it"))return;
+        if(el.matches(".it")){const w=document.createElement("div");w.className="keep";el.before(w);if(head){w.append(head);head=null;}const a=el.nextElementSibling;w.append(el);if(a&&a.matches(".ans"))w.append(a);}
+        else if(head&&!el.closest(".keep")){const w=document.createElement("div");w.className="keep";el.before(w);w.append(head,el);head=null;}
+      });
+      const who=(doc.querySelector(".who")||{}).textContent||"";
+      const name=who.replace(/^\s*申請人[：:]\s*/,"").replace(/[\\/:*?"<>|\s]/g,"")||"學員";
+      await html2pdf().set({margin:[25,25,25,25],filename:"計畫書_"+name+".pdf",image:{type:"jpeg",quality:.95},
+        html2canvas:{scale:3,backgroundColor:"#ffffff",logging:false},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},
+        pagebreak:{mode:["css"],avoid:".keep"}}).from(c).save();
+    }
+  }catch(e){alert("下載沒有成功，請改按「列印」，在「目的地」選「另存為 PDF」。");}
+  btn.disabled=false;btn.textContent=old;
 }
 /* ===== 協會端：這台裝置開過 #admin 就能列印 ===== */
 function isAdm(){try{if(new URL(location.href).searchParams.get("k")==="gtt"){localStorage.setItem("gtt_adm","1");return true;}return localStorage.getItem("gtt_adm")==="1";}catch(e){return false;}}
@@ -493,9 +526,9 @@ function renderDocs(list,admin){
      ${list.map(s=>docHTML(s,false)).join("")}</main>`;
     return;}
   $("#app").innerHTML=`<main style="max-width:none">
-   <div class="tool"><button onclick="doPrint()">列印／存成 PDF</button>
+   <div class="tool"><button onclick="doPrint()">🖨️ 列印</button> <button id="dlpdf" onclick="doPdf()">⬇️ 下載 PDF</button>
    <span class="note">共 ${list.length} 份。計畫書內文可以直接點進去修改，黃色是還沒填的地方（列印時不會有底色）。</span></div>
-   <div class="check noprint mobonly"><b>用手機的人：</b>按「列印／存成 PDF」→ 選「儲存為 PDF」存到手機，再拿到超商（7-11、全家）列印；或直接選印表機列印。從 LINE 打開的話，按下後會先換到手機瀏覽器（Safari／Chrome）再列印。</div>
+   <div class="check noprint mobonly"><b>用手機的人：</b>按「下載 PDF」存到手機；要直接用印表機就按「列印」。從 LINE 打開的話，按下後會先換到手機瀏覽器（Safari／Chrome），再按一次就可以。</div>
    <div class="check noprint"><b>列印前請確認：</b>列印視窗的「更多設定」裡，「邊界」選<b>「預設」</b>、「縮放」選<b>「預設」或 100%</b>，紙張選 <b>A4</b>。這樣上下左右會各留 2.5 公分，跟一般 Word 文件一樣。</div>
    ${list.map(s=>docHTML(s,true)).join("")}</main>`;
 }
