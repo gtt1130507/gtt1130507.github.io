@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自費報名｜Threads 自媒體經營實戰班</title>
+<meta name="description" content="Threads 自媒體經營實戰班自費報名，116 年 2 月 14 日（日）台北上課。">
+<link rel="icon" href="../../img/icon.png">
+<link rel="stylesheet" href="../../style.css?v=4">
+<style>
+.hd{color:#fff;background:linear-gradient(135deg,#ED3364,#F08A54);padding:26px 20px 44px;position:relative;overflow:hidden}
+.hd::after{content:"";position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.15)}
+.hd div{max-width:640px;margin:0 auto;position:relative;z-index:1}
+.hd h1{margin:0;font-size:27px;line-height:1.35}.hd p{margin:4px 0 0}
+main{max-width:640px;margin:-24px auto 0;padding:0 16px 40px;position:relative;z-index:2}
+.card{background:#fff;border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 8px 20px rgba(27,51,88,.09)}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--navy)}
+.card ul{margin:0;padding-left:1.2em}.card li{margin:5px 0}
+label.t{display:block;font-weight:700;margin:16px 0 6px}label.t:first-of-type{margin-top:0}
+label.t small{font-weight:400;color:var(--mute);font-size:14px}
+input[type=text],input[type=tel]{width:100%;font:inherit;padding:11px 13px;border:1.5px solid #D9DFEA;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2E9CA2;outline-offset:2px}
+input.bad{border-color:#C8102E;background:#FFF5F6}
+.err{color:#B00020;font-size:14px;margin:4px 0 0}
+.pick{display:flex;gap:10px}
+.pick button{flex:1;font:inherit;font-weight:700;padding:11px;border-radius:12px;border:1.5px solid #D9DFEA;background:#fff;color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{background:#1F7F85;border-color:#1F7F85;color:#fff}
+.fee{display:flex;justify-content:space-between;align-items:baseline;background:#FFF4DE;border-radius:14px;padding:12px 16px;margin-top:18px}
+.fee b{font-size:26px;color:var(--navy)}
+.ok{display:flex;gap:10px;align-items:flex-start;margin-top:14px}.ok input{width:22px;height:22px;margin-top:4px;flex:none}
+.stop{background:#E9F5F5}
+.send{width:100%;border:none;font:inherit;font-weight:700;font-size:19px;min-height:56px;border-radius:18px;background:#058A3E;color:#fff;cursor:pointer;margin-top:18px}
+#done{background:#E9F7EE}
+#msg{white-space:pre-wrap;background:#fff;border-radius:12px;padding:12px;margin:10px 0;font-size:15px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="hd"><div><h1>自費報名</h1><p>Threads 自媒體經營實戰班</p></div></header>
+<main>
+  <section class="card">
+    <h2>課程資訊</h2>
+    <ul>
+      <li>116 年 2 月 14 日（日）10:00～18:40</li>
+      <li>華岡大安中心，台北市大安區信義路四段1號3樓（捷運大安站 4 號出口正對面）</li>
+      <li>講師：世豐老師，名額 60 位</li>
+      <li><a href="../brochure/">看完整課程簡章</a></li>
+    </ul>
+  </section>
+  <section class="card stop">
+    <h2>先確認一下</h2>
+    <p style="margin:0">這頁是<b>自費上課</b>用的，男女都可以報名，不申請政府獎勵。<br>如果您是女性，想申請「婦女再就業獎勵」，請改到<a href="../plan/">填寫計畫書</a>。</p>
+  </section>
+  <form class="card" id="f" novalidate>
+    <h2>報名資料</h2>
+    <label class="t" for="n">姓名 <small>請填全名，結訓證書會用到</small></label>
+    <input type="text" id="n" autocomplete="name" maxlength="20" aria-describedby="ne"><p class="err" id="ne" hidden>請填寫姓名全名</p>
+    <label class="t" for="p">手機</label>
+    <input type="tel" id="p" autocomplete="tel" inputmode="numeric" maxlength="14" placeholder="0912345678" aria-describedby="pe"><p class="err" id="pe" hidden>請填 09 開頭的 10 碼手機</p>
+    <label class="t" for="c">折扣碼 <small>沒有可以空白</small></label>
+    <input type="text" id="c" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="20" placeholder="Threads 開頭的英文" aria-describedby="ce"><p class="err" id="ce" hidden>折扣碼是 Threads 開頭，後面還有英文，請確認有打完整</p>
+    <label class="t" id="wl">繳費憑證開給</label>
+    <div class="pick" role="group" aria-labelledby="wl"><button type="button" data-w="個人" aria-pressed="true">個人</button><button type="button" data-w="公司" aria-pressed="false">公司</button></div>
+    <div id="co" hidden>
+      <label class="t" for="cn" style="margin-top:16px">公司名稱</label><input type="text" id="cn" autocomplete="organization" maxlength="40">
+      <label class="t" for="ct">統一編號</label><input type="text" id="ct" inputmode="numeric" maxlength="8">
+      <label class="t" for="ca">公司地址</label><input type="text" id="ca" maxlength="60">
+      <p class="err" id="coe" hidden>請填公司名稱、8 碼統一編號和地址</p>
+    </div>
+    <div class="fee"><span id="ft">學費</span><b id="fee">16,800 元</b></div>
+    <div id="terms">
+      <h2 style="margin-top:20px">繳費</h2>
+      <ul>
+        <li>送出報名後，我們會在協會官方 LINE 提供匯款資料給您。</li>
+        <li>收到匯款資料後 3 天內完成繳費，才算保留名額。</li>
+      </ul>
+      <h2 style="margin-top:20px">取消與退費</h2>
+      <ul>
+        <li>開課日 14 天以前取消（116 年 1 月 31 日以前，含當天），全額退費。</li>
+        <li>開課前不到 14 天取消，因場地、講義、餐點與行政作業都已經安排並支出費用，恕不退費。</li>
+        <li>當天沒有到課、遲到或提早離開，恕不退費。</li>
+        <li>要取消請在協會官方 LINE 留言告訴我們，以您傳訊息的日期為準。</li>
+        <li>退費會在確認後 3～7 個工作天內，匯到您提供的帳戶。</li>
+        <li>如果因為協會的因素或天災無法開課，我們會通知您改期，不能配合改期的話，全額退費。</li>
+      </ul>
+      <p class="note" style="margin:12px 0 0">協會保留是否開課，以及調整課程內容、講師、時間與地點的權利，如有異動會提前在官方 LINE 通知。</p>
+    </div>
+    <label class="ok"><input type="checkbox" id="k"><span>我了解這是自費報名，也同意上面的繳費與退費規定。</span></label>
+    <p class="err" id="ke" hidden>請先勾選同意</p>
+    <button class="send" type="submit">傳到協會 LINE 報名</button>
+    <p class="note" style="margin:12px 0 0">按下後會打開 LINE，請再按一次「傳送」，報名資料才會送到協會。資料只用於這次報名與上課聯絡。</p>
+  </form>
+  <section class="card" id="done" tabindex="-1" hidden>
+    <h2 id="dt">最後一步</h2>
+    <p id="dp" style="margin:0"></p>
+    <div id="msg"></div>
+    <div class="btns"><button type="button" class="btn" id="cp" style="border:none;--c:var(--navy);font-family:inherit">複製報名資料</button></div>
+  </section>
+  <a class="back" href="../">← 回到課程專區</a>
+</main>
+<footer>有問題請在協會官方 LINE 留言（@gtt1130507）</footer>
+<script>
+const $=i=>document.getElementById(i),half=s=>s.normalize('NFKC').trim();
+let who='個人',text='';
+const code=()=>half($('c').value).replace(/\s/g,'');
+const codeOK=()=>/^threads[a-z]+$/i.test(code());
+function fee(){const d=codeOK();$('fee').textContent=d?'15,000 元':'16,800 元';$('ft').textContent=d?'學費（折扣碼確認後）':'學費';}
+$('c').addEventListener('input',fee);
+document.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{who=b.dataset.w;document.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('co').hidden=who!=='公司';}));
+function copy(){const ok=()=>{$('cp').textContent='已複製';};(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(ok).catch(()=>{const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok();}catch(e){}});}
+$('cp').addEventListener('click',copy);
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=half($('n').value),p=half($('p').value).replace(/\D/g,'').replace(/^886/,'0'),c=code();
+  const cn=$('cn').value.trim(),ct=half($('ct').value),ca=$('ca').value.trim();
+  const chk=[['n','ne',n.length>=2],['p','pe',/^09\d{8}$/.test(p)],['c','ce',!c||codeOK()],['cn','coe',who==='個人'||(cn&&/^\d{8}$/.test(ct)&&ca)],['k','ke',$('k').checked]];
+  let first=null;
+  chk.forEach(([i,m,ok])=>{$(m).hidden=!!ok;$(i).classList.toggle('bad',!ok);$(i).setAttribute('aria-invalid',!ok);if(!ok&&!first)first=$(i);});
+  if(first){first.focus();return;}
+  text='【自費報名】'+n+'\n手機：'+p+'\n折扣碼：'+(c||'無')+'\n學費：'+(c?'15,000':'16,800')+' 元\n憑證：'+(who==='公司'?cn+'／'+ct+'／'+ca:'個人')+'\n已同意繳費與退費規定';
+  $('msg').textContent=text;$('done').hidden=false;$('cp').textContent='複製報名資料';
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+    $('dp').textContent='LINE 打開後，請按「傳送」。如果沒有跳出 LINE，請複製下面這段，貼給協會官方 LINE（@gtt1130507）。';
+    location.href='https://line.me/R/oaMessage/%40gtt1130507/?'+encodeURIComponent(text);
+  }else{
+    $('dp').textContent='您用的是電腦，請複製下面這段，用 LINE 傳給協會官方帳號（@gtt1130507）。還沒加好友，可以掃新分頁的 QR code。';
+    copy();window.open('https://page.line.me/933kyoew','_blank');
+  }
+  $('done').focus();
+});
+</script>
+</body>
+</html>
